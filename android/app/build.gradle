@@ -3,47 +3,29 @@ plugins {
     id "kotlin-android"
     id "dev.flutter.flutter-gradle-plugin"
 }
-
 android {
     namespace "com.nex.alexander"
     compileSdk 36
     ndkVersion flutter.ndkVersion
-
     compileOptions {
-        coreLibraryDesugaringEnabled true
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
+        coreLibraryDesugaringEnabled true
     }
-
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-
+    kotlinOptions { jvmTarget = '17' }
     defaultConfig {
         applicationId "com.nex.alexander"
         minSdk 24
         targetSdk 36
         versionCode flutter.versionCode
         versionName flutter.versionName
+        multiDexEnabled true
     }
-
     buildTypes {
-        release {
-            signingConfig signingConfigs.debug
-            minifyEnabled false
-            shrinkResources false
-        }
-        debug {
-            applicationIdSuffix ""
-            debuggable true
-        }
+        release { signingConfig signingConfigs.debug }
     }
 }
-
-flutter {
-    source "../.."
-}
-
+flutter { source '../..' }
 dependencies {
     coreLibraryDesugaring 'com.android.tools.desugar_jdk_libs:2.0.4'
 }
