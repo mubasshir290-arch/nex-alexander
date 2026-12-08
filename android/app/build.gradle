@@ -5,7 +5,7 @@ plugins {
 }
 android {
     namespace "com.nex.alexander"
-    compileSdk 35
+    compileSdk 36
     ndkVersion flutter.ndkVersion
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
@@ -16,7 +16,7 @@ android {
     defaultConfig {
         applicationId "com.nex.alexander"
         minSdk 24
-        targetSdk 35
+        targetSdk 36
         versionCode flutter.versionCode
         versionName flutter.versionName
         multiDexEnabled true
