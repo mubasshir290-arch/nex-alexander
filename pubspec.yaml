@@ -21,7 +21,6 @@ dependencies:
   local_auth: 2.3.0
   flutter_local_notifications: 17.2.2
   timezone: 0.9.4
-  flutter_timezone: 2.0.0
   uuid: 4.4.2
   fl_chart: 0.68.0
   permission_handler: 11.3.1
