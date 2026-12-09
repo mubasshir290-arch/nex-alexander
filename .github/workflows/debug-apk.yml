@@ -19,7 +19,14 @@ jobs:
       - run: flutter pub get
       - run: flutter pub run flutter_launcher_icons
       - run: flutter test
-      - run: flutter build apk --debug --dart-define=GROQ_API_KEY=${{ secrets.GROQ_API_KEY }} --dart-define=ELEVENLABS_API_KEY=${{ secrets.ELEVENLABS_API_KEY }}
+      # Real keys are baked into the APK only when the repo is private.
+      # On a public repo, artifacts are downloadable by any GitHub user,
+      # so placeholder values are used instead.
+      - name: Build debug APK
+        env:
+          GROQ_KEY: ${{ github.event.repository.private && secrets.GROQ_API_KEY || 'placeholder-public-repo' }}
+          ELEVEN_KEY: ${{ github.event.repository.private && secrets.ELEVENLABS_API_KEY || 'placeholder-public-repo' }}
+        run: flutter build apk --debug --dart-define=GROQ_API_KEY="$GROQ_KEY" --dart-define=ELEVENLABS_API_KEY="$ELEVEN_KEY"
       - uses: actions/upload-artifact@v4
         with:
           name: nex-debug-apk
