@@ -5,7 +5,7 @@ plugins {
 }
 android {
     namespace "com.nex.alexander"
-    compileSdk 36
+    compileSdk 34
     ndkVersion flutter.ndkVersion
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
@@ -16,7 +16,7 @@ android {
     defaultConfig {
         applicationId "com.nex.alexander"
         minSdk 24
-        targetSdk 36
+        targetSdk 34
         versionCode flutter.versionCode
         versionName flutter.versionName
         multiDexEnabled true
@@ -27,5 +27,5 @@ android {
 }
 flutter { source '../..' }
 dependencies {
-    coreLibraryDesugaring 'com.android.tools.desugar_jdk_libs:2.1.4'
+    coreLibraryDesugaring 'com.android.tools.desugar_jdk_libs:2.0.4'
 }
