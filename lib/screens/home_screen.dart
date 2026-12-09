@@ -1,43 +1,142 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../services/theme_service.dart';
+import 'package:provider/provider.dart';
+import '../providers/theme_provider.dart';
+import '../widgets/ios_widgets.dart';
+import '../widgets/nex_icon.dart';
 import 'chat_screen.dart';
+import 'habits_screen.dart';
+import 'notepad_screen.dart';
+import 'pomodoro_screen.dart';
+import 'settings_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
+  String _greeting() {
+    final h = DateTime.now().hour;
+    if (h < 12) return 'Good morning, Sir';
+    if (h < 17) return 'Good afternoon, Sir';
+    return 'Good evening, Sir';
+  }
+
+  void _go(BuildContext context, Widget page) {
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
+  }
+
   @override
   Widget build(BuildContext context) {
-    final Color accent = ThemeService.accent;
+    final accent = context.watch<ThemeProvider>().accent;
     return Scaffold(
       backgroundColor: Colors.black,
       body: SafeArea(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Center(
-              child: Text('NEX',
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 32, 20, 32),
+          child: Column(
+            children: [
+              Text('NEX',
                   style: GoogleFonts.orbitron(
-                      fontSize: 42, fontWeight: FontWeight.w900, color: accent, letterSpacing: 8)),
-            ),
-            const SizedBox(height: 8),
-            Text('Hello, Sir',
-                style: GoogleFonts.inter(fontSize: 16, color: Colors.white54)),
-            const SizedBox(height: 60),
-            GestureDetector(
-              onTap: () => Navigator.push(
-                  context, MaterialPageRoute(builder: (_) => const ChatScreen())),
-              child: Container(
-                width: 120,
-                height: 120,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: accent, width: 2),
-                  boxShadow: [BoxShadow(color: accent.withOpacity(0.3), blurRadius: 30, spreadRadius: 5)],
+                      fontSize: 42,
+                      fontWeight: FontWeight.w900,
+                      color: accent,
+                      letterSpacing: 8)),
+              const SizedBox(height: 8),
+              Text(_greeting(),
+                  style:
+                      GoogleFonts.inter(fontSize: 16, color: Colors.white54)),
+              const SizedBox(height: 44),
+              PressScale(
+                scale: 0.94,
+                onTap: () => _go(context, const ChatScreen()),
+                child: Container(
+                  width: 120,
+                  height: 120,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: accent, width: 2),
+                    boxShadow: [
+                      BoxShadow(
+                          color: accent.withOpacity(0.3),
+                          blurRadius: 30,
+                          spreadRadius: 5),
+                    ],
+                  ),
+                  child: Center(
+                    child: NexIcon('mic', color: accent, size: 48),
+                  ),
                 ),
-                child: Icon(Icons.mic, color: accent, size: 48),
               ),
-            ),
+              const SizedBox(height: 44),
+              GridView.count(
+                crossAxisCount: 2,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 12,
+                childAspectRatio: 1.35,
+                children: [
+                  _Tile(
+                    label: 'Habits',
+                    icon: 'habits',
+                    accent: accent,
+                    onTap: () => _go(context, const HabitsScreen()),
+                  ),
+                  _Tile(
+                    label: 'Notepad',
+                    icon: 'note',
+                    accent: accent,
+                    onTap: () => _go(context, const NotepadScreen()),
+                  ),
+                  _Tile(
+                    label: 'Focus',
+                    icon: 'timer',
+                    accent: accent,
+                    onTap: () => _go(context, const PomodoroScreen()),
+                  ),
+                  _Tile(
+                    label: 'Settings',
+                    icon: 'settings',
+                    accent: accent,
+                    onTap: () => _go(context, const SettingsScreen()),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Tile extends StatelessWidget {
+  final String label;
+  final String icon;
+  final Color accent;
+  final VoidCallback onTap;
+
+  const _Tile({
+    required this.label,
+    required this.icon,
+    required this.accent,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return PressScale(
+      onTap: onTap,
+      child: GlassCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            NexIcon(icon, color: accent, size: 30),
+            Text(label,
+                style: GoogleFonts.inter(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white)),
           ],
         ),
       ),

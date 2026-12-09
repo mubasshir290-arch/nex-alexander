@@ -4,9 +4,12 @@ import 'package:provider/provider.dart';
 import 'providers/theme_provider.dart';
 import 'providers/chat_provider.dart';
 import 'providers/habits_provider.dart';
+import 'providers/notes_provider.dart';
+import 'providers/pomodoro_provider.dart';
 import 'services/theme_service.dart';
 import 'services/notification_service.dart';
 import 'screens/home_screen.dart';
+import 'widgets/pin_gate.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,6 +32,8 @@ class NexApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
         ChangeNotifierProvider(create: (_) => ChatProvider()),
         ChangeNotifierProvider(create: (_) => HabitsProvider()),
+        ChangeNotifierProvider(create: (_) => NotesProvider()),
+        ChangeNotifierProvider(create: (_) => PomodoroProvider()),
       ],
       child: Consumer<ThemeProvider>(
         builder: (context, theme, _) {
@@ -36,6 +41,9 @@ class NexApp extends StatelessWidget {
             title: 'Nex',
             debugShowCheckedModeBanner: false,
             theme: theme.themeData,
+            // PinGate sits above the Navigator so the lock covers every screen.
+            builder: (context, child) =>
+                PinGate(child: child ?? const SizedBox.shrink()),
             home: const HomeScreen(),
           );
         },

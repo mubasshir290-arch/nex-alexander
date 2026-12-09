@@ -9,9 +9,26 @@ class Habit {
   Habit({required this.id, required this.name, List<String>? completions})
       : completions = completions ?? [];
 
-  bool completedToday() {
-    final today = DateTime.now().toIso8601String().substring(0, 10);
-    return completions.contains(today);
+  static String dayKey(DateTime d) => d.toIso8601String().substring(0, 10);
+
+  bool completedToday() => completions.contains(dayKey(DateTime.now()));
+
+  bool completedOn(DateTime d) => completions.contains(dayKey(d));
+
+  /// Consecutive days completed, counting back from today. If today is not
+  /// done yet, the streak still counts from yesterday.
+  int get streak {
+    final now = DateTime.now();
+    var day = DateTime(now.year, now.month, now.day);
+    if (!completedOn(day)) {
+      day = DateTime(day.year, day.month, day.day - 1);
+    }
+    var count = 0;
+    while (completedOn(day)) {
+      count++;
+      day = DateTime(day.year, day.month, day.day - 1);
+    }
+    return count;
   }
 
   Map<String, dynamic> toJson() => {'id': id, 'name': name, 'completions': completions};
@@ -53,6 +70,19 @@ class HabitsProvider extends ChangeNotifier {
       notifyListeners();
       await _save();
     }
+  }
+
+  /// Tap to complete today, tap again to undo.
+  Future<void> toggle(String id) async {
+    final h = _habits.firstWhere((h) => h.id == id);
+    final today = Habit.dayKey(DateTime.now());
+    if (h.completions.contains(today)) {
+      h.completions.remove(today);
+    } else {
+      h.completions.add(today);
+    }
+    notifyListeners();
+    await _save();
   }
 
   Future<void> delete(String id) async {

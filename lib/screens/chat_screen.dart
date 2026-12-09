@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../providers/chat_provider.dart';
 import '../services/theme_service.dart';
+import '../widgets/nex_icon.dart';
 
 class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key});
@@ -111,7 +112,9 @@ class _ChatScreenState extends State<ChatScreen> {
                   child: Container(
                     width: 44, height: 44,
                     decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
-                    child: const Icon(Icons.send, color: Colors.black, size: 20),
+                    child: const Center(
+                      child: NexIcon('send', color: Colors.black, size: 20),
+                    ),
                   ),
                 ),
               ],
