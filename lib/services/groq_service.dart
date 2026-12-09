@@ -8,9 +8,20 @@ class GroqService {
       'You are precise, intelligent, and loyal. Always address your owner as Sir. '
       'Be concise, helpful, and professional. You have no memory of previous conversations.';
 
+  /// True for the built-in "no key" notices, which are not real AI replies
+  /// and must not be saved to memory.
+  static bool isNotice(String reply) =>
+      reply == 'API key not configured.' ||
+      reply.startsWith('This build has no AI key');
+
   static Future<String> send(String message) async {
     const key = String.fromEnvironment('GROQ_API_KEY');
+    // Public-repo builds use a placeholder key (see debug-apk.yml), so no
+    // request is made and the chat explains why instead of failing.
     if (key.isEmpty) return 'API key not configured.';
+    if (key.startsWith('placeholder')) {
+      return 'This build has no AI key (placeholder). Build from a private repo to enable replies.';
+    }
 
     final response = await http.post(
       Uri.parse(_url),

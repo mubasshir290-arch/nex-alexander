@@ -35,7 +35,7 @@ class ChatProvider extends ChangeNotifier {
 
     try {
       final reply = await GroqService.send(text.trim());
-      if (reply != 'API key not configured.') memory?.recordNex(reply);
+      if (!GroqService.isNotice(reply)) memory?.recordNex(reply);
       _msgs.add(ChatMessage(
         id: '${DateTime.now().millisecondsSinceEpoch}_nex',
         text: reply,
