@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/groq_service.dart';
+import 'memory_provider.dart';
 
 class ChatMessage {
   final String id;
@@ -10,8 +11,11 @@ class ChatMessage {
 }
 
 class ChatProvider extends ChangeNotifier {
+  final MemoryProvider? memory;
   final List<ChatMessage> _msgs = [];
   bool _loading = false;
+
+  ChatProvider({this.memory});
 
   List<ChatMessage> get messages => List.unmodifiable(_msgs);
   bool get loading => _loading;
@@ -26,9 +30,12 @@ class ChatProvider extends ChangeNotifier {
     ));
     _loading = true;
     notifyListeners();
+    // Stored on this device only. Never added to what is sent to Groq.
+    memory?.recordUser(text.trim());
 
     try {
       final reply = await GroqService.send(text.trim());
+      if (reply != 'API key not configured.') memory?.recordNex(reply);
       _msgs.add(ChatMessage(
         id: '${DateTime.now().millisecondsSinceEpoch}_nex',
         text: reply,

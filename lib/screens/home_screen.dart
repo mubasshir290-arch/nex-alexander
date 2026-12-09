@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import '../providers/memory_provider.dart';
 import '../providers/theme_provider.dart';
 import '../widgets/ios_widgets.dart';
 import '../widgets/nex_icon.dart';
 import 'chat_screen.dart';
 import 'habits_screen.dart';
+import 'memory_screen.dart';
 import 'notepad_screen.dart';
 import 'pomodoro_screen.dart';
 import 'settings_screen.dart';
@@ -100,6 +102,37 @@ class HomeScreen extends StatelessWidget {
                     onTap: () => _go(context, const SettingsScreen()),
                   ),
                 ],
+              ),
+              const SizedBox(height: 12),
+              PressScale(
+                onTap: () => _go(context, const MemoryScreen()),
+                child: GlassCard(
+                  child: Row(
+                    children: [
+                      NexIcon('memory', color: accent, size: 30),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Memory',
+                                style: GoogleFonts.inter(
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.white)),
+                            const SizedBox(height: 2),
+                            Text(
+                              '${context.watch<MemoryProvider>().count} memories, never forgotten',
+                              style: GoogleFonts.inter(
+                                  fontSize: 13, color: Colors.white54),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const NexIcon('chevron', color: Colors.white38, size: 18),
+                    ],
+                  ),
+                ),
               ),
             ],
           ),
