@@ -1,91 +1,61 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:uuid/uuid.dart';
 
 class Habit {
   final String id;
   final String name;
-  final String icon; // SVG asset path or codepoint char
-  final Map<String, bool> completions; // 'yyyy-MM-dd' -> true
+  final List<String> completions;
+  Habit({required this.id, required this.name, List<String>? completions})
+      : completions = completions ?? [];
 
-  Habit({
-    required this.id,
-    required this.name,
-    required this.icon,
-    Map<String, bool>? completions,
-  }) : completions = completions ?? {};
-
-  bool isCompletedOn(DateTime date) {
-    final key = _dateKey(date);
-    return completions[key] ?? false;
+  bool completedToday() {
+    final today = DateTime.now().toIso8601String().substring(0, 10);
+    return completions.contains(today);
   }
 
-  void toggleOn(DateTime date) {
-    final key = _dateKey(date);
-    completions[key] = !(completions[key] ?? false);
-  }
-
-  static String _dateKey(DateTime d) =>
-      '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
-
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'icon': icon,
-        'completions': completions,
-      };
-
-  factory Habit.fromJson(Map<String, dynamic> json) => Habit(
-        id: json['id'] as String,
-        name: json['name'] as String,
-        icon: json['icon'] as String,
-        completions: (json['completions'] as Map<String, dynamic>?)
-                ?.map((k, v) => MapEntry(k, v as bool)) ??
-            {},
-      );
+  Map<String, dynamic> toJson() => {'id': id, 'name': name, 'completions': completions};
+  factory Habit.fromJson(Map<String, dynamic> j) =>
+      Habit(id: j['id'], name: j['name'], completions: List<String>.from(j['completions'] ?? []));
 }
 
 class HabitsProvider extends ChangeNotifier {
-  static const _prefsKey = 'nex_habits';
-  final _uuid = const Uuid();
-  List<Habit> _habits = [];
-
+  final List<Habit> _habits = [];
   List<Habit> get habits => List.unmodifiable(_habits);
 
-  HabitsProvider() {
-    _load();
-  }
+  HabitsProvider() { _load(); }
 
   Future<void> _load() async {
     final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString(_prefsKey);
+    final raw = prefs.getString('habits');
     if (raw != null) {
-      final list = jsonDecode(raw) as List<dynamic>;
-      _habits = list.map((e) => Habit.fromJson(e as Map<String, dynamic>)).toList();
+      final list = jsonDecode(raw) as List;
+      _habits.addAll(list.map((e) => Habit.fromJson(e)));
+      notifyListeners();
     }
-    notifyListeners();
   }
 
   Future<void> _save() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_prefsKey, jsonEncode(_habits.map((h) => h.toJson()).toList()));
+    await prefs.setString('habits', jsonEncode(_habits.map((h) => h.toJson()).toList()));
   }
 
-  Future<void> addHabit(String name, String icon) async {
-    _habits.add(Habit(id: _uuid.v4(), name: name, icon: icon));
+  Future<void> add(String name) async {
+    _habits.add(Habit(id: DateTime.now().millisecondsSinceEpoch.toString(), name: name));
     notifyListeners();
     await _save();
   }
 
-  Future<void> toggleHabit(String id, DateTime date) async {
-    final habit = _habits.firstWhere((h) => h.id == id);
-    habit.toggleOn(date);
-    notifyListeners();
-    await _save();
+  Future<void> complete(String id) async {
+    final h = _habits.firstWhere((h) => h.id == id);
+    if (!h.completedToday()) {
+      h.completions.add(DateTime.now().toIso8601String().substring(0, 10));
+      notifyListeners();
+      await _save();
+    }
   }
 
-  Future<void> removeHabit(String id) async {
+  Future<void> delete(String id) async {
     _habits.removeWhere((h) => h.id == id);
     notifyListeners();
     await _save();

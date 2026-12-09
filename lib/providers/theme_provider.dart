@@ -2,27 +2,26 @@ import 'package:flutter/material.dart';
 import '../services/theme_service.dart';
 
 class ThemeProvider extends ChangeNotifier {
-  ThemeData _theme = ThemeService.buildTheme(ThemeService.availableAccents[0]);
-  Color _accent = ThemeService.availableAccents[0];
+  Color get accent => ThemeService.accent;
 
-  ThemeData get currentTheme => _theme;
-  Color get accent => _accent;
-
-  ThemeProvider() {
-    _init();
-  }
-
-  Future<void> _init() async {
-    await ThemeService.load();
-    _accent = ThemeService.accent;
-    _theme = ThemeService.buildTheme(_accent);
-    notifyListeners();
-  }
+  ThemeData get themeData => ThemeData(
+    useMaterial3: true,
+    brightness: Brightness.dark,
+    scaffoldBackgroundColor: Colors.black,
+    colorScheme: ColorScheme.dark(
+      primary: accent,
+      secondary: accent,
+      surface: Colors.black,
+    ),
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Colors.black,
+      foregroundColor: Colors.white,
+      elevation: 0,
+    ),
+  );
 
   Future<void> setAccent(Color color) async {
     await ThemeService.setAccent(color);
-    _accent = color;
-    _theme = ThemeService.buildTheme(color);
     notifyListeners();
   }
 }

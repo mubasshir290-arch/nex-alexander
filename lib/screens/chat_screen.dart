@@ -1,31 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../providers/chat_provider.dart';
-import '../providers/theme_provider.dart';
+import '../services/theme_service.dart';
 
 class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key});
-
   @override
   State<ChatScreen> createState() => _ChatScreenState();
 }
 
 class _ChatScreenState extends State<ChatScreen> {
-  final TextEditingController _controller = TextEditingController();
-  final ScrollController _scrollController = ScrollController();
+  final _ctrl = TextEditingController();
+  final _scroll = ScrollController();
 
   void _send() {
-    final text = _controller.text.trim();
+    final text = _ctrl.text.trim();
     if (text.isEmpty) return;
-    _controller.clear();
-    context.read<ChatProvider>().sendMessage(text).then((_) => _scrollToBottom());
-  }
-
-  void _scrollToBottom() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scrollController.hasClients) {
-        _scrollController.animateTo(
-          _scrollController.position.maxScrollExtent,
+    _ctrl.clear();
+    context.read<ChatProvider>().send(text);
+    Future.delayed(const Duration(milliseconds: 100), () {
+      if (_scroll.hasClients) {
+        _scroll.animateTo(
+          _scroll.position.maxScrollExtent,
           duration: const Duration(milliseconds: 300),
           curve: Curves.easeOut,
         );
@@ -35,161 +32,89 @@ class _ChatScreenState extends State<ChatScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final accent = context.watch<ThemeProvider>().accent;
-    final chat = context.watch<ChatProvider>();
-
+    final accent = ThemeService.accent;
     return Scaffold(
+      backgroundColor: Colors.black,
       appBar: AppBar(
-        title: const Text('NEX'),
-        actions: [
-          if (chat.messages.isNotEmpty)
-            IconButton(
-              icon: Icon(Icons.delete_outline, color: accent),
-              onPressed: () => context.read<ChatProvider>().clearHistory(),
-              tooltip: 'Clear chat',
-            ),
-        ],
+        backgroundColor: Colors.black,
+        title: Text('Nex', style: GoogleFonts.orbitron(color: accent, fontWeight: FontWeight.w700)),
+        iconTheme: IconThemeData(color: accent),
       ),
       body: Column(
         children: [
           Expanded(
-            child: chat.messages.isEmpty
-                ? Center(
-                    child: Text(
-                      'Say something to Nex.',
-                      style: TextStyle(color: accent.withAlpha(100)),
-                    ),
-                  )
-                : ListView.builder(
-                    controller: _scrollController,
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    itemCount: chat.messages.length,
-                    itemBuilder: (ctx, i) {
-                      final msg = chat.messages[i];
-                      return _ChatBubble(
-                        message: msg,
-                        accent: accent,
+            child: Consumer<ChatProvider>(
+              builder: (context, chat, _) {
+                return ListView.builder(
+                  controller: _scroll,
+                  padding: const EdgeInsets.all(16),
+                  itemCount: chat.messages.length + (chat.loading ? 1 : 0),
+                  itemBuilder: (context, i) {
+                    if (i == chat.messages.length) {
+                      return Align(
+                        alignment: Alignment.centerLeft,
+                        child: Padding(
+                          padding: const EdgeInsets.all(8),
+                          child: SizedBox(
+                            width: 24, height: 24,
+                            child: CircularProgressIndicator(color: accent, strokeWidth: 2),
+                          ),
+                        ),
                       );
-                    },
+                    }
+                    final msg = chat.messages[i];
+                    return Align(
+                      alignment: msg.isUser ? Alignment.centerRight : Alignment.centerLeft,
+                      child: Container(
+                        margin: const EdgeInsets.symmetric(vertical: 4),
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                        constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.75),
+                        decoration: BoxDecoration(
+                          color: msg.isUser ? accent.withOpacity(0.15) : Colors.white10,
+                          borderRadius: BorderRadius.circular(16),
+                          border: msg.isUser ? Border.all(color: accent.withOpacity(0.4)) : null,
+                        ),
+                        child: Text(msg.text,
+                            style: GoogleFonts.inter(color: Colors.white, fontSize: 14)),
+                      ),
+                    );
+                  },
+                );
+              },
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+            color: Colors.black,
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _ctrl,
+                    style: GoogleFonts.inter(color: Colors.white),
+                    decoration: InputDecoration(
+                      hintText: 'Message Nex...',
+                      hintStyle: const TextStyle(color: Colors.white38),
+                      filled: true,
+                      fillColor: Colors.white10,
+                      border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(24),
+                          borderSide: BorderSide.none),
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    ),
+                    onSubmitted: (_) => _send(),
                   ),
-          ),
-          if (chat.isLoading)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-              child: LinearProgressIndicator(
-                color: accent,
-                backgroundColor: accent.withAlpha(30),
-                minHeight: 1,
-              ),
-            ),
-          _InputBar(
-            controller: _controller,
-            accent: accent,
-            onSend: _send,
-          ),
-        ],
-      ),
-    );
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    _scrollController.dispose();
-    super.dispose();
-  }
-}
-
-class _ChatBubble extends StatelessWidget {
-  final ChatMessage message;
-  final Color accent;
-
-  const _ChatBubble({required this.message, required this.accent});
-
-  @override
-  Widget build(BuildContext context) {
-    final isUser = message.role == 'user';
-    return Align(
-      alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
-      child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 4),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        constraints: BoxConstraints(
-          maxWidth: MediaQuery.of(context).size.width * 0.78,
-        ),
-        decoration: BoxDecoration(
-          color: isUser ? accent.withAlpha(30) : const Color(0xFF111111),
-          borderRadius: BorderRadius.only(
-            topLeft: const Radius.circular(16),
-            topRight: const Radius.circular(16),
-            bottomLeft: Radius.circular(isUser ? 16 : 4),
-            bottomRight: Radius.circular(isUser ? 4 : 16),
-          ),
-          border: Border.all(
-            color: isUser ? accent.withAlpha(80) : Colors.transparent,
-            width: 1,
-          ),
-        ),
-        child: Text(
-          message.content,
-          style: TextStyle(
-            color: isUser ? Colors.white : const Color(0xFFCCCCCC),
-            fontSize: 14,
-            height: 1.5,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _InputBar extends StatelessWidget {
-  final TextEditingController controller;
-  final Color accent;
-  final VoidCallback onSend;
-
-  const _InputBar({
-    required this.controller,
-    required this.accent,
-    required this.onSend,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(12, 8, 8, 12),
-      decoration: BoxDecoration(
-        color: Colors.black,
-        border: Border(top: BorderSide(color: accent.withAlpha(30))),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: TextField(
-              controller: controller,
-              style: const TextStyle(color: Colors.white, fontSize: 14),
-              minLines: 1,
-              maxLines: 4,
-              textInputAction: TextInputAction.send,
-              onSubmitted: (_) => onSend(),
-              decoration: InputDecoration(
-                hintText: 'Message Nex...',
-                contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 14, vertical: 10),
-              ),
-            ),
-          ),
-          const SizedBox(width: 8),
-          GestureDetector(
-            onTap: onSend,
-            child: Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                color: accent,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: const Icon(Icons.send_rounded, color: Colors.black, size: 20),
+                ),
+                const SizedBox(width: 8),
+                GestureDetector(
+                  onTap: _send,
+                  child: Container(
+                    width: 44, height: 44,
+                    decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
+                    child: const Icon(Icons.send, color: Colors.black, size: 20),
+                  ),
+                ),
+              ],
             ),
           ),
         ],

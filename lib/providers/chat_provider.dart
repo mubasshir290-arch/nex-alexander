@@ -2,56 +2,48 @@ import 'package:flutter/material.dart';
 import '../services/groq_service.dart';
 
 class ChatMessage {
-  final String role; // 'user' | 'assistant'
-  final String content;
-  final DateTime timestamp;
-
-  const ChatMessage({
-    required this.role,
-    required this.content,
-    required this.timestamp,
-  });
+  final String id;
+  final String text;
+  final bool isUser;
+  final DateTime time;
+  ChatMessage({required this.id, required this.text, required this.isUser, required this.time});
 }
 
 class ChatProvider extends ChangeNotifier {
-  final List<ChatMessage> _messages = [];
-  bool _isLoading = false;
+  final List<ChatMessage> _msgs = [];
+  bool _loading = false;
 
-  List<ChatMessage> get messages => List.unmodifiable(_messages);
-  bool get isLoading => _isLoading;
+  List<ChatMessage> get messages => List.unmodifiable(_msgs);
+  bool get loading => _loading;
 
-  Future<void> sendMessage(String text) async {
+  Future<void> send(String text) async {
     if (text.trim().isEmpty) return;
-
-    _messages.add(ChatMessage(
-      role: 'user',
-      content: text.trim(),
-      timestamp: DateTime.now(),
+    _msgs.add(ChatMessage(
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      text: text.trim(),
+      isUser: true,
+      time: DateTime.now(),
     ));
-    _isLoading = true;
+    _loading = true;
     notifyListeners();
 
     try {
-      final reply = await GroqService.chat(text.trim());
-      _messages.add(ChatMessage(
-        role: 'assistant',
-        content: reply,
-        timestamp: DateTime.now(),
+      final reply = await GroqService.send(text.trim());
+      _msgs.add(ChatMessage(
+        id: '${DateTime.now().millisecondsSinceEpoch}_nex',
+        text: reply,
+        isUser: false,
+        time: DateTime.now(),
       ));
     } catch (e) {
-      _messages.add(ChatMessage(
-        role: 'assistant',
-        content: 'Error: ${e.toString()}',
-        timestamp: DateTime.now(),
+      _msgs.add(ChatMessage(
+        id: '${DateTime.now().millisecondsSinceEpoch}_err',
+        text: 'Something went wrong. Please try again.',
+        isUser: false,
+        time: DateTime.now(),
       ));
-    } finally {
-      _isLoading = false;
-      notifyListeners();
     }
-  }
-
-  void clearHistory() {
-    _messages.clear();
+    _loading = false;
     notifyListeners();
   }
 }
