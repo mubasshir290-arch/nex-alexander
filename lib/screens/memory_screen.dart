@@ -281,11 +281,12 @@ class _EntryList extends StatelessWidget {
           );
         }
         final e = item as MemoryEntry;
-        final who = e.kind == MemoryKind.userMessage
-            ? 'You'
-            : e.kind == MemoryKind.nexMessage
-                ? 'Nex'
-                : 'Learned';
+        final who = switch (e.kind) {
+          MemoryKind.userMessage => 'You',
+          MemoryKind.nexMessage => 'Nex',
+          MemoryKind.call => 'Call',
+          MemoryKind.fact => 'Learned',
+        };
         final whoColor = e.kind == MemoryKind.userMessage
             ? Colors.white54
             : accent;

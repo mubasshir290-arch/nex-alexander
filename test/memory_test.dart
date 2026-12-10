@@ -56,6 +56,16 @@ void main() {
       expect(r.length, 2);
     });
 
+    test('call entries are stored and survive reopening', () async {
+      final s = await MemoryStore.open(file);
+      await s.append(MemoryKind.call, 'Incoming call from +911234567890');
+      await s.append(MemoryKind.call, 'Note on a call: wants a quote');
+      final reopened = await MemoryStore.open(file);
+      expect(reopened.count, 2);
+      expect(reopened.entries.every((e) => e.kind == MemoryKind.call), true);
+      expect(reopened.search('quote').length, 1);
+    });
+
     test('a changed fact keeps its history', () async {
       final s = await MemoryStore.open(file);
       await s.append(MemoryKind.fact, 'Pune', key: 'location');

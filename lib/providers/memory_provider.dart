@@ -48,6 +48,19 @@ class MemoryProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Incoming-call events and notes on calls. Newest first.
+  List<MemoryEntry> get calls =>
+      timeline.where((e) => e.kind == MemoryKind.call).toList();
+
+  Future<void> recordCall(String text) async {
+    final store = _store;
+    if (store == null || text.trim().isEmpty) return;
+    try {
+      await store.append(MemoryKind.call, text.trim());
+    } catch (_) {}
+    notifyListeners();
+  }
+
   Future<void> recordNex(String text) async {
     final store = _store;
     if (store == null || text.trim().isEmpty) return;

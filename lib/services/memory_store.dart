@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 
-enum MemoryKind { userMessage, nexMessage, fact }
+enum MemoryKind { userMessage, nexMessage, fact, call }
 
 class MemoryEntry {
   final int id;
