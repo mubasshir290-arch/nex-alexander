@@ -7,6 +7,7 @@ import '../widgets/ios_widgets.dart';
 import '../widgets/nex_icon.dart';
 import 'chat_screen.dart';
 import 'calls_screen.dart';
+import 'finance_screen.dart';
 import 'habits_screen.dart';
 import 'memory_screen.dart';
 import 'notepad_screen.dart';
@@ -101,6 +102,12 @@ class HomeScreen extends StatelessWidget {
                     icon: 'phone',
                     accent: accent,
                     onTap: () => _go(context, const CallsScreen()),
+                  ),
+                  _Tile(
+                    label: 'Finance',
+                    icon: 'wallet',
+                    accent: accent,
+                    onTap: () => _go(context, const FinanceScreen()),
                   ),
                   _Tile(
                     label: 'Settings',
