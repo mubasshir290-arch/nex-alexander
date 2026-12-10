@@ -13,6 +13,7 @@
     {"id": "earnings-target", "name": "Daily income target", "status": "built, pending phone test", "files": ["lib/providers/finance_provider.dart", "lib/screens/finance_screen.dart", "lib/services/finance_store.dart"], "test": "test/finance_test.dart"},
     {"id": "subscriptions", "name": "Subscription tracker", "status": "built, passed Debug APK #42", "files": ["lib/services/subscription_store.dart", "lib/providers/subscription_provider.dart", "lib/screens/subscription_screen.dart"], "test": "test/subscription_test.dart"},
     {"id": "converter", "name": "Offline unit converter", "status": "built, passed Debug APK #43", "files": ["lib/services/unit_converter.dart", "lib/screens/unit_converter_screen.dart"], "test": "test/unit_converter_test.dart"},
-    {"id": "password-check", "name": "Offline password strength check", "status": "pending build", "files": ["lib/services/password_strength.dart", "lib/screens/password_check_screen.dart"], "test": "test/password_strength_test.dart"}
+    {"id": "password-check", "name": "Offline password strength check", "status": "built, passed Debug APK #44", "files": ["lib/services/password_strength.dart", "lib/screens/password_check_screen.dart"], "test": "test/password_strength_test.dart"},
+    {"id": "expiry", "name": "Expiry tracker", "status": "pending build", "files": ["lib/services/expiry_store.dart", "lib/providers/expiry_provider.dart", "lib/screens/expiry_screen.dart"], "test": "test/expiry_test.dart"}
   ]
 }
