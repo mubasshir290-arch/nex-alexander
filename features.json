@@ -10,6 +10,6 @@
     {"id": "calls-screening", "name": "Call screening and log", "status": "verified on phone", "files": ["lib/services/call_screening.dart", "lib/providers/calls_provider.dart", "lib/screens/calls_screen.dart", "android/app/src/main/kotlin/com/nex/alexander/NexCallScreeningService.kt", "android/app/src/main/kotlin/com/nex/alexander/CallBus.kt"], "test": "test/memory_test.dart"},
     {"id": "calls-answering", "name": "Answer allowed calls with greeting", "status": "built, not yet verified on phone", "files": ["lib/services/allowed_callers.dart", "lib/services/call_answering.dart", "android/app/src/main/kotlin/com/nex/alexander/MainActivity.kt"], "test": "test/allowed_callers_test.dart"},
     {"id": "finance", "name": "Finance tracker", "status": "built, passed Debug APK #36", "files": ["lib/services/finance_store.dart", "lib/providers/finance_provider.dart", "lib/screens/finance_screen.dart"], "test": "test/finance_test.dart"},
-    {"id": "earnings-target", "name": "Daily income target", "status": "pending build", "files": ["lib/providers/finance_provider.dart", "lib/screens/finance_screen.dart", "lib/services/finance_store.dart"], "test": "test/finance_test.dart"}
+    {"id": "earnings-target", "name": "Daily income target", "status": "built, pending phone test", "files": ["lib/providers/finance_provider.dart", "lib/screens/finance_screen.dart", "lib/services/finance_store.dart"], "test": "test/finance_test.dart"}
   ]
 }
