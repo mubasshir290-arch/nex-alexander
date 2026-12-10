@@ -1,0 +1,32 @@
+name: Feature check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify feature files exist
+        run: |
+          missing=0
+          for f in $(jq -r '.features[].files[]' features.json); do
+            if [ ! -f "$f" ]; then
+              echo "MISSING $f"
+              missing=1
+            fi
+          done
+          exit $missing
+
+      - name: Write feature summary
+        run: |
+          {
+            echo "## Nex feature status"
+            jq -r '.features[] | "- \(.name): \(.status)"' features.json
+          } >> "$GITHUB_STEP_SUMMARY"
+          jq -r '.features[] | "\(.name): \(.status)"' features.json

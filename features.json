@@ -1,0 +1,14 @@
+{
+  "app": "Nex Alexander",
+  "features": [
+    {"id": "chat", "name": "AI chat (Groq)", "status": "built, needs real key to verify", "files": ["lib/providers/chat_provider.dart", "lib/services/groq_service.dart"], "test": null},
+    {"id": "habits", "name": "Habits tracker", "status": "built", "files": ["lib/providers/habits_provider.dart", "lib/screens/habits_screen.dart"], "test": "test/habit_streak_test.dart"},
+    {"id": "notepad", "name": "Notepad", "status": "built", "files": ["lib/providers/notes_provider.dart", "lib/screens/notepad_screen.dart", "lib/screens/note_editor_screen.dart"], "test": null},
+    {"id": "focus", "name": "Focus timer", "status": "built", "files": ["lib/providers/pomodoro_provider.dart", "lib/screens/pomodoro_screen.dart"], "test": "test/pomodoro_test.dart"},
+    {"id": "pin", "name": "PIN lock", "status": "built", "files": ["lib/services/pin_service.dart", "lib/screens/pin_lock_screen.dart", "lib/widgets/pin_gate.dart"], "test": "test/pin_service_test.dart"},
+    {"id": "memory", "name": "Permanent memory", "status": "built", "files": ["lib/services/memory_store.dart", "lib/services/fact_extractor.dart", "lib/providers/memory_provider.dart", "lib/screens/memory_screen.dart"], "test": "test/memory_test.dart"},
+    {"id": "calls-screening", "name": "Call screening and log", "status": "verified on phone", "files": ["lib/services/call_screening.dart", "lib/providers/calls_provider.dart", "lib/screens/calls_screen.dart", "android/app/src/main/kotlin/com/nex/alexander/NexCallScreeningService.kt", "android/app/src/main/kotlin/com/nex/alexander/CallBus.kt"], "test": "test/memory_test.dart"},
+    {"id": "calls-answering", "name": "Answer allowed calls with greeting", "status": "built, not yet verified on phone", "files": ["lib/services/allowed_callers.dart", "lib/services/call_answering.dart", "android/app/src/main/kotlin/com/nex/alexander/MainActivity.kt"], "test": "test/allowed_callers_test.dart"},
+    {"id": "finance", "name": "Finance tracker", "status": "pending build", "files": ["lib/services/finance_store.dart", "lib/providers/finance_provider.dart", "lib/screens/finance_screen.dart"], "test": "test/finance_test.dart"}
+  ]
+}
