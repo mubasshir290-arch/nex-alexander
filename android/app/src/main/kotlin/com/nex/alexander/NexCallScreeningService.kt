@@ -7,7 +7,13 @@ import android.telecom.CallScreeningService
 /// call-screening role. Nex only observes: the call always rings normally,
 /// it is never blocked, silenced, rejected or answered here.
 class NexCallScreeningService : CallScreeningService() {
+    override fun onCreate() {
+        super.onCreate()
+        DebugLog.write(this, "screening service created")
+    }
+
     override fun onScreenCall(callDetails: Call.Details) {
+        DebugLog.write(this, "onScreenCall: " + (callDetails.handle?.schemeSpecificPart ?: "no number"))
         val number = callDetails.handle?.schemeSpecificPart ?: "Unknown"
         CallBus.post(number, System.currentTimeMillis())
 

@@ -33,6 +33,11 @@ class MainActivity : FlutterFragmentActivity() {
                 "answerCall" -> answerCall(result)
                 "endCall" -> endCall(result)
                 "setSpeaker" -> setSpeaker(call.argument<Boolean>("on") ?: false, result)
+                "readCallLog" -> result.success(DebugLog.read(this))
+                "clearCallLog" -> {
+                    DebugLog.clear(this)
+                    result.success(true)
+                }
                 else -> result.notImplemented()
             }
         }
@@ -48,6 +53,7 @@ class MainActivity : FlutterFragmentActivity() {
                 }
             }
         )
+        DebugLog.write(this, "app started, screening role held: " + isScreeningActive())
     }
 
     private fun isScreeningActive(): Boolean {

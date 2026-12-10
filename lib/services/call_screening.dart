@@ -36,6 +36,23 @@ class CallScreening {
     }
   }
 
+  static Future<String> readLog() async {
+    try {
+      return (await _method.invokeMethod<String>('readCallLog')) ?? '';
+    } on PlatformException {
+      return '';
+    } on MissingPluginException {
+      return '';
+    }
+  }
+
+  static Future<void> clearLog() async {
+    try {
+      await _method.invokeMethod('clearCallLog');
+    } on PlatformException {
+    } on MissingPluginException {}
+  }
+
   static Stream<IncomingCall> incoming() {
     return _events.receiveBroadcastStream().map((event) {
       final m = Map<String, dynamic>.from(event as Map);

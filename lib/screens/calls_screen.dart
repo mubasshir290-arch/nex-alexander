@@ -8,6 +8,7 @@ import '../providers/theme_provider.dart';
 import '../widgets/ios_widgets.dart';
 import '../widgets/nex_icon.dart';
 import '../widgets/text_input_sheet.dart';
+import '../services/call_screening.dart';
 
 class CallsScreen extends StatelessWidget {
   const CallsScreen({super.key});
@@ -102,6 +103,8 @@ class CallsScreen extends StatelessWidget {
               ],
             ),
           ),
+          const SizedBox(height: 12),
+          const _DebugCard(),
           const SizedBox(height: 24),
           _SectionLabel('ALLOWED NUMBERS'),
           if (provider.allowed.isEmpty)
@@ -233,6 +236,70 @@ class _SectionLabel extends StatelessWidget {
           letterSpacing: 0.6,
           color: Colors.white38,
         ),
+      ),
+    );
+  }
+}
+
+class _DebugCard extends StatefulWidget {
+  const _DebugCard();
+
+  @override
+  State<_DebugCard> createState() => _DebugCardState();
+}
+
+class _DebugCardState extends State<_DebugCard> {
+  String _log = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final text = await CallScreening.readLog();
+    if (mounted) setState(() => _log = text);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GlassCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text('Diagnostics',
+                    style: GoogleFonts.inter(
+                        fontSize: 13, color: Colors.white54)),
+              ),
+              PressScale(
+                onTap: () async {
+                  await _load();
+                },
+                child: Text('Refresh',
+                    style: GoogleFonts.inter(fontSize: 14, color: Colors.white)),
+              ),
+              const SizedBox(width: 16),
+              PressScale(
+                onTap: () async {
+                  await CallScreening.clearLog();
+                  await _load();
+                },
+                child: Text('Clear',
+                    style: GoogleFonts.inter(fontSize: 14, color: Colors.white54)),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            _log.isEmpty ? 'No log yet' : _log,
+            style: const TextStyle(
+                fontFamily: 'monospace', fontSize: 12, color: Colors.white70),
+          ),
+        ],
       ),
     );
   }
