@@ -10,6 +10,7 @@ import 'calls_screen.dart';
 import 'finance_screen.dart';
 import 'subscription_screen.dart';
 import 'unit_converter_screen.dart';
+import 'password_check_screen.dart';
 import 'habits_screen.dart';
 import 'memory_screen.dart';
 import 'notepad_screen.dart';
@@ -122,6 +123,12 @@ class HomeScreen extends StatelessWidget {
                     icon: 'settings',
                     accent: accent,
                     onTap: () => _go(context, const UnitConverterScreen()),
+                  ),
+                  _Tile(
+                    label: 'Password check',
+                    icon: 'lock',
+                    accent: accent,
+                    onTap: () => _go(context, const PasswordCheckScreen()),
                   ),
                   _Tile(
                     label: 'Settings',
