@@ -9,6 +9,7 @@ import 'providers/calls_provider.dart';
 import 'providers/notes_provider.dart';
 import 'providers/pomodoro_provider.dart';
 import 'providers/finance_provider.dart';
+import 'providers/subscription_provider.dart';
 import 'services/theme_service.dart';
 import 'services/notification_service.dart';
 import 'screens/home_screen.dart';
@@ -42,6 +43,7 @@ class NexApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => NotesProvider()),
         ChangeNotifierProvider(create: (_) => PomodoroProvider()),
         ChangeNotifierProvider(create: (_) => FinanceProvider()),
+        ChangeNotifierProvider(create: (_) => SubscriptionProvider()),
       ],
       child: Consumer<ThemeProvider>(
         builder: (context, theme, _) {
