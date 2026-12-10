@@ -6,6 +6,7 @@ import '../providers/finance_provider.dart';
 import '../providers/theme_provider.dart';
 import '../widgets/ios_widgets.dart';
 import '../widgets/nex_icon.dart';
+import '../widgets/text_input_sheet.dart';
 
 class FinanceScreen extends StatelessWidget {
   const FinanceScreen({super.key});
@@ -43,6 +44,8 @@ class FinanceScreen extends StatelessWidget {
               ],
             ),
           ),
+          const SizedBox(height: 12),
+          _TargetCard(accent: accent, provider: provider),
           if (summary.expenseByCategory.isNotEmpty) ...[
             const SizedBox(height: 12),
             GlassCard(
@@ -352,6 +355,88 @@ class _Row extends StatelessWidget {
 class _FinanceMoney {
   static String format(double v) =>
       NumberFormat.currency(symbol: '₹', decimalDigits: 2).format(v);
+}
+
+class _TargetCard extends StatelessWidget {
+  final Color accent;
+  final FinanceProvider provider;
+
+  const _TargetCard({required this.accent, required this.provider});
+
+  @override
+  Widget build(BuildContext context) {
+    final target = provider.dailyTarget;
+    final today = provider.todayIncome();
+    final progress = target <= 0 ? 0.0 : (today / target).clamp(0.0, 1.0);
+    final hit = target > 0 && today >= target;
+    final green = const Color(0xFF34C759);
+
+    return PressScale(
+      onTap: () => _setTarget(context),
+      child: GlassCard(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text('Today\'s income target',
+                      style: GoogleFonts.inter(
+                          fontSize: 13, color: Colors.white54)),
+                ),
+                Text(target <= 0 ? 'Set a goal' : 'Edit',
+                    style: GoogleFonts.inter(fontSize: 13, color: accent)),
+              ],
+            ),
+            const SizedBox(height: 10),
+            if (target <= 0)
+              Text('Set a daily income goal to track it here.',
+                  style: GoogleFonts.inter(fontSize: 14, color: Colors.white70))
+            else ...[
+              Text(
+                '${_FinanceMoney.format(today)} of ${_FinanceMoney.format(target)}',
+                style: GoogleFonts.inter(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: hit ? green : Colors.white),
+              ),
+              const SizedBox(height: 10),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(6),
+                child: LinearProgressIndicator(
+                  value: progress,
+                  minHeight: 8,
+                  backgroundColor: Colors.white10,
+                  valueColor:
+                      AlwaysStoppedAnimation<Color>(hit ? green : accent),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                hit
+                    ? 'Target reached today'
+                    : '${_FinanceMoney.format(target - today)} to go',
+                style: GoogleFonts.inter(fontSize: 13, color: Colors.white54),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _setTarget(BuildContext context) async {
+    final text = await showTextInputSheet(
+      context,
+      title: 'Daily income target',
+      hint: 'Amount in rupees, 0 to clear',
+      actionLabel: 'Save',
+    );
+    if (text == null) return;
+    final value = double.tryParse(text.trim());
+    if (value == null) return;
+    await provider.setDailyTarget(value);
+  }
 }
 
 class _SectionLabel extends StatelessWidget {

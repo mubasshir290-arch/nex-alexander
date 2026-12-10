@@ -4,6 +4,7 @@ import '../services/finance_store.dart';
 class FinanceProvider extends ChangeNotifier {
   List<FinanceEntry> _entries = [];
   bool _loaded = false;
+  double _dailyTarget = 0;
 
   FinanceProvider() {
     _init();
@@ -13,14 +14,25 @@ class FinanceProvider extends ChangeNotifier {
 
   List<FinanceEntry> get entries => List.unmodifiable(_entries);
 
+  double get dailyTarget => _dailyTarget;
+
   MonthSummary thisMonth() {
     final now = DateTime.now();
     return MonthSummary.of(_entries, now.year, now.month);
   }
 
+  double todayIncome() => incomeOn(_entries, DateTime.now());
+
   Future<void> _init() async {
     _entries = await FinanceStore.load();
+    _dailyTarget = await FinanceStore.loadTarget();
     _loaded = true;
+    notifyListeners();
+  }
+
+  Future<void> setDailyTarget(double value) async {
+    _dailyTarget = value < 0 ? 0 : value;
+    await FinanceStore.saveTarget(_dailyTarget);
     notifyListeners();
   }
 

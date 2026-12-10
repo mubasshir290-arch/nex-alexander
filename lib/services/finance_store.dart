@@ -71,8 +71,32 @@ class MonthSummary {
   }
 }
 
+double incomeOn(List<FinanceEntry> entries, DateTime day) {
+  var total = 0.0;
+  for (final e in entries) {
+    if (!e.isIncome) continue;
+    if (e.date.year == day.year &&
+        e.date.month == day.month &&
+        e.date.day == day.day) {
+      total += e.amount;
+    }
+  }
+  return total;
+}
+
 class FinanceStore {
   static const _key = 'finance_entries';
+  static const _targetKey = 'daily_income_target';
+
+  static Future<double> loadTarget() async {
+    final p = await SharedPreferences.getInstance();
+    return p.getDouble(_targetKey) ?? 0;
+  }
+
+  static Future<void> saveTarget(double value) async {
+    final p = await SharedPreferences.getInstance();
+    await p.setDouble(_targetKey, value < 0 ? 0 : value);
+  }
 
   static Future<List<FinanceEntry>> load() async {
     final p = await SharedPreferences.getInstance();

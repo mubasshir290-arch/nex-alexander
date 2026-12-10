@@ -48,4 +48,14 @@ void main() {
     expect(back.category, 'Tools');
     expect(back.date, DateTime(2026, 12, 10, 9, 30));
   });
+  test('income on a day counts only income on that day', () {
+    final day = DateTime(2026, 12, 10);
+    final entries = [
+      _e(1, true, 1000, 'Sales', DateTime(2026, 12, 10, 8)),
+      _e(2, true, 500, 'Sales', DateTime(2026, 12, 10, 21)),
+      _e(3, false, 300, 'Ads', DateTime(2026, 12, 10, 12)),
+      _e(4, true, 900, 'Sales', DateTime(2026, 12, 9, 23)),
+    ];
+    expect(incomeOn(entries, day), 1500);
+  });
 }
