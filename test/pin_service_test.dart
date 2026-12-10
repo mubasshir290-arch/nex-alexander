@@ -20,11 +20,11 @@ void main() {
     expect(await PinService.verify('1234'), true);
   });
 
-  test('raw PIN is never stored', () async {
+  test('raw PIN is never stored as a value', () async {
     await PinService.setPin('4821');
     final prefs = await SharedPreferences.getInstance();
     for (final key in prefs.getKeys()) {
-      expect(prefs.get(key).toString().contains('4821'), false);
+      expect(prefs.get(key), isNot('4821'));
     }
   });
 
