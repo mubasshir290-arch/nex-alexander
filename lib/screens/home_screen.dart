@@ -9,6 +9,7 @@ import 'chat_screen.dart';
 import 'calls_screen.dart';
 import 'finance_screen.dart';
 import 'subscription_screen.dart';
+import 'unit_converter_screen.dart';
 import 'habits_screen.dart';
 import 'memory_screen.dart';
 import 'notepad_screen.dart';
@@ -115,6 +116,12 @@ class HomeScreen extends StatelessWidget {
                     icon: 'wallet',
                     accent: accent,
                     onTap: () => _go(context, const SubscriptionScreen()),
+                  ),
+                  _Tile(
+                    label: 'Converter',
+                    icon: 'settings',
+                    accent: accent,
+                    onTap: () => _go(context, const UnitConverterScreen()),
                   ),
                   _Tile(
                     label: 'Settings',

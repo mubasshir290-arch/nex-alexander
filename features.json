@@ -11,6 +11,7 @@
     {"id": "calls-answering", "name": "Answer allowed calls with greeting", "status": "built, not yet verified on phone", "files": ["lib/services/allowed_callers.dart", "lib/services/call_answering.dart", "android/app/src/main/kotlin/com/nex/alexander/MainActivity.kt"], "test": "test/allowed_callers_test.dart"},
     {"id": "finance", "name": "Finance tracker", "status": "built, passed Debug APK #36", "files": ["lib/services/finance_store.dart", "lib/providers/finance_provider.dart", "lib/screens/finance_screen.dart"], "test": "test/finance_test.dart"},
     {"id": "earnings-target", "name": "Daily income target", "status": "built, pending phone test", "files": ["lib/providers/finance_provider.dart", "lib/screens/finance_screen.dart", "lib/services/finance_store.dart"], "test": "test/finance_test.dart"},
-    {"id": "subscriptions", "name": "Subscription tracker", "status": "pending build", "files": ["lib/services/subscription_store.dart", "lib/providers/subscription_provider.dart", "lib/screens/subscription_screen.dart"], "test": "test/subscription_test.dart"}
+    {"id": "subscriptions", "name": "Subscription tracker", "status": "built, passed Debug APK #42", "files": ["lib/services/subscription_store.dart", "lib/providers/subscription_provider.dart", "lib/screens/subscription_screen.dart"], "test": "test/subscription_test.dart"},
+    {"id": "converter", "name": "Offline unit converter", "status": "pending build", "files": ["lib/services/unit_converter.dart", "lib/screens/unit_converter_screen.dart"], "test": "test/unit_converter_test.dart"}
   ]
 }
