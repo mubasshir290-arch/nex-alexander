@@ -13,6 +13,7 @@ import 'unit_converter_screen.dart';
 import 'password_check_screen.dart';
 import 'expiry_screen.dart';
 import 'calculator_screen.dart';
+import 'bill_split_screen.dart';
 import 'habits_screen.dart';
 import 'memory_screen.dart';
 import 'notepad_screen.dart';
@@ -143,6 +144,12 @@ class HomeScreen extends StatelessWidget {
                     icon: 'timer',
                     accent: accent,
                     onTap: () => _go(context, const CalculatorScreen()),
+                  ),
+                  _Tile(
+                    label: 'Split bill',
+                    icon: 'wallet',
+                    accent: accent,
+                    onTap: () => _go(context, const BillSplitScreen()),
                   ),
                   _Tile(
                     label: 'Settings',
