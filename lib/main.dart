@@ -5,6 +5,7 @@ import 'providers/theme_provider.dart';
 import 'providers/chat_provider.dart';
 import 'providers/habits_provider.dart';
 import 'providers/memory_provider.dart';
+import 'providers/calls_provider.dart';
 import 'providers/notes_provider.dart';
 import 'providers/pomodoro_provider.dart';
 import 'services/theme_service.dart';
@@ -32,6 +33,8 @@ class NexApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
         ChangeNotifierProvider(create: (_) => MemoryProvider()),
+        ChangeNotifierProvider(
+            create: (ctx) => CallsProvider(memory: ctx.read<MemoryProvider>())),
         ChangeNotifierProvider(
             create: (ctx) => ChatProvider(memory: ctx.read<MemoryProvider>())),
         ChangeNotifierProvider(create: (_) => HabitsProvider()),

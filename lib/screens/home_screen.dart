@@ -6,6 +6,7 @@ import '../providers/theme_provider.dart';
 import '../widgets/ios_widgets.dart';
 import '../widgets/nex_icon.dart';
 import 'chat_screen.dart';
+import 'calls_screen.dart';
 import 'habits_screen.dart';
 import 'memory_screen.dart';
 import 'notepad_screen.dart';
@@ -94,6 +95,12 @@ class HomeScreen extends StatelessWidget {
                     icon: 'timer',
                     accent: accent,
                     onTap: () => _go(context, const PomodoroScreen()),
+                  ),
+                  _Tile(
+                    label: 'Calls',
+                    icon: 'phone',
+                    accent: accent,
+                    onTap: () => _go(context, const CallsScreen()),
                   ),
                   _Tile(
                     label: 'Settings',
