@@ -4,7 +4,6 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../providers/finance_provider.dart';
 import '../providers/theme_provider.dart';
-import '../services/finance_store.dart';
 import '../widgets/ios_widgets.dart';
 import '../widgets/nex_icon.dart';
 
