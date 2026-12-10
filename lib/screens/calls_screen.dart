@@ -62,19 +62,92 @@ class CallsScreen extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 24),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(6, 0, 6, 8),
-            child: Text(
-              'RECENT',
-              style: GoogleFonts.inter(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 0.6,
-                color: Colors.white38,
-              ),
+          const SizedBox(height: 12),
+          GlassCard(
+            child: Row(
+              children: [
+                NexIcon('phone', color: accent, size: 26),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        provider.canAnswer
+                            ? 'Answering allowed numbers is on'
+                            : 'Answering allowed numbers is off',
+                        style: GoogleFonts.inter(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        'Only numbers on your list below are answered. Nex says a short greeting and hangs up.',
+                        style: GoogleFonts.inter(
+                            fontSize: 13, color: Colors.white54),
+                      ),
+                    ],
+                  ),
+                ),
+                if (!provider.canAnswer)
+                  PressScale(
+                    onTap: () => provider.enableAnswering(),
+                    child: Text('Allow',
+                        style: GoogleFonts.inter(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                            color: accent)),
+                  ),
+              ],
             ),
           ),
+          const SizedBox(height: 24),
+          _SectionLabel('ALLOWED NUMBERS'),
+          if (provider.allowed.isEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: GlassCard(
+                child: Text('No numbers yet. Calls from unknown numbers keep ringing.',
+                    style: GoogleFonts.inter(
+                        fontSize: 14, color: Colors.white54)),
+              ),
+            )
+          else
+            for (final n in provider.allowed)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: GlassCard(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 14, vertical: 12),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(n,
+                            style: GoogleFonts.inter(
+                                fontSize: 15, color: Colors.white)),
+                      ),
+                      PressScale(
+                        onTap: () => context.read<CallsProvider>().disallow(n),
+                        child: Text('Remove',
+                            style: GoogleFonts.inter(
+                                fontSize: 14, color: Colors.white54)),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          PressScale(
+            onTap: () => _addNumber(context),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(6, 4, 6, 0),
+              child: Text('Add a number',
+                  style: GoogleFonts.inter(
+                      fontSize: 15, fontWeight: FontWeight.w600, color: accent)),
+            ),
+          ),
+          const SizedBox(height: 24),
+          _SectionLabel('RECENT'),
           if (calls.isEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 40),
@@ -121,6 +194,17 @@ class CallsScreen extends StatelessWidget {
     );
   }
 
+  Future<void> _addNumber(BuildContext context) async {
+    final number = await showTextInputSheet(
+      context,
+      title: 'Allow a number',
+      hint: 'Phone number with country code',
+      actionLabel: 'Allow',
+    );
+    if (number == null || !context.mounted) return;
+    await context.read<CallsProvider>().allow(number);
+  }
+
   Future<void> _addNote(BuildContext context) async {
     final note = await showTextInputSheet(
       context,
@@ -130,5 +214,26 @@ class CallsScreen extends StatelessWidget {
     );
     if (note == null || !context.mounted) return;
     await context.read<CallsProvider>().addNote(note);
+  }
+}
+
+class _SectionLabel extends StatelessWidget {
+  final String text;
+  const _SectionLabel(this.text);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(6, 0, 6, 8),
+      child: Text(
+        text,
+        style: GoogleFonts.inter(
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+          letterSpacing: 0.6,
+          color: Colors.white38,
+        ),
+      ),
+    );
   }
 }
