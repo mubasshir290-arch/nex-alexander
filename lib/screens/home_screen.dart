@@ -16,6 +16,7 @@ import 'calculator_screen.dart';
 import 'bill_split_screen.dart';
 import 'random_picker_screen.dart';
 import 'tip_calculator_screen.dart';
+import 'dice_roller_screen.dart';
 import 'habits_screen.dart';
 import 'memory_screen.dart';
 import 'notepad_screen.dart';
@@ -164,6 +165,12 @@ class HomeScreen extends StatelessWidget {
                     icon: 'wallet',
                     accent: accent,
                     onTap: () => _go(context, const TipCalculatorScreen()),
+                  ),
+                  _Tile(
+                    label: 'Dice roller',
+                    icon: 'plus',
+                    accent: accent,
+                    onTap: () => _go(context, const DiceRollerScreen()),
                   ),
                   _Tile(
                     label: 'Settings',

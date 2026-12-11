@@ -18,6 +18,7 @@
     {"id": "calculator", "name": "Offline calculator", "status": "built, passed Debug APK #46", "files": ["lib/services/calculator.dart", "lib/screens/calculator_screen.dart"], "test": "test/calculator_test.dart"},
     {"id": "bill-split", "name": "Bill splitter", "status": "built, passed Debug APK #47", "files": ["lib/services/bill_splitter.dart", "lib/screens/bill_split_screen.dart"], "test": "test/bill_splitter_test.dart"},
     {"id": "random-picker", "name": "Random picker", "status": "built, passed Debug APK #48", "files": ["lib/services/random_picker.dart", "lib/screens/random_picker_screen.dart"], "test": "test/random_picker_test.dart"},
-    {"id": "tip-calculator", "name": "Tip calculator", "status": "pending build", "files": ["lib/services/tip_calculator.dart", "lib/screens/tip_calculator_screen.dart"], "test": "test/tip_calculator_test.dart"}
+    {"id": "tip-calculator", "name": "Tip calculator", "status": "built, passed Debug APK #49", "files": ["lib/services/tip_calculator.dart", "lib/screens/tip_calculator_screen.dart"], "test": "test/tip_calculator_test.dart"},
+    {"id": "dice-roller", "name": "Dice roller", "status": "pending build", "files": ["lib/services/dice_roller.dart", "lib/screens/dice_roller_screen.dart"], "test": "test/dice_roller_test.dart"}
   ]
 }
