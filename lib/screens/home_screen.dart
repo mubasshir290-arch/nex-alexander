@@ -17,6 +17,7 @@ import 'bill_split_screen.dart';
 import 'random_picker_screen.dart';
 import 'tip_calculator_screen.dart';
 import 'dice_roller_screen.dart';
+import 'shopping_list_screen.dart';
 import 'habits_screen.dart';
 import 'memory_screen.dart';
 import 'notepad_screen.dart';
@@ -171,6 +172,12 @@ class HomeScreen extends StatelessWidget {
                     icon: 'plus',
                     accent: accent,
                     onTap: () => _go(context, const DiceRollerScreen()),
+                  ),
+                  _Tile(
+                    label: 'Shopping list',
+                    icon: 'note',
+                    accent: accent,
+                    onTap: () => _go(context, const ShoppingListScreen()),
                   ),
                   _Tile(
                     label: 'Settings',
