@@ -16,6 +16,7 @@
     {"id": "password-check", "name": "Offline password strength check", "status": "built, passed Debug APK #44", "files": ["lib/services/password_strength.dart", "lib/screens/password_check_screen.dart"], "test": "test/password_strength_test.dart"},
     {"id": "expiry", "name": "Expiry tracker", "status": "built, passed Debug APK #45", "files": ["lib/services/expiry_store.dart", "lib/providers/expiry_provider.dart", "lib/screens/expiry_screen.dart"], "test": "test/expiry_test.dart"},
     {"id": "calculator", "name": "Offline calculator", "status": "built, passed Debug APK #46", "files": ["lib/services/calculator.dart", "lib/screens/calculator_screen.dart"], "test": "test/calculator_test.dart"},
-    {"id": "bill-split", "name": "Bill splitter", "status": "pending build", "files": ["lib/services/bill_splitter.dart", "lib/screens/bill_split_screen.dart"], "test": "test/bill_splitter_test.dart"}
+    {"id": "bill-split", "name": "Bill splitter", "status": "built, passed Debug APK #47", "files": ["lib/services/bill_splitter.dart", "lib/screens/bill_split_screen.dart"], "test": "test/bill_splitter_test.dart"},
+    {"id": "random-picker", "name": "Random picker", "status": "pending build", "files": ["lib/services/random_picker.dart", "lib/screens/random_picker_screen.dart"], "test": "test/random_picker_test.dart"}
   ]
 }

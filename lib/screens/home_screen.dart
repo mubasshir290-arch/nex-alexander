@@ -14,6 +14,7 @@ import 'password_check_screen.dart';
 import 'expiry_screen.dart';
 import 'calculator_screen.dart';
 import 'bill_split_screen.dart';
+import 'random_picker_screen.dart';
 import 'habits_screen.dart';
 import 'memory_screen.dart';
 import 'notepad_screen.dart';
@@ -150,6 +151,12 @@ class HomeScreen extends StatelessWidget {
                     icon: 'wallet',
                     accent: accent,
                     onTap: () => _go(context, const BillSplitScreen()),
+                  ),
+                  _Tile(
+                    label: 'Random picker',
+                    icon: 'check',
+                    accent: accent,
+                    onTap: () => _go(context, const RandomPickerScreen()),
                   ),
                   _Tile(
                     label: 'Settings',
