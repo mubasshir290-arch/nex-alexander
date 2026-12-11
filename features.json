@@ -22,6 +22,7 @@
     {"id": "dice-roller", "name": "Dice roller", "status": "built, passed Debug APK #50", "files": ["lib/services/dice_roller.dart", "lib/screens/dice_roller_screen.dart"], "test": "test/dice_roller_test.dart"},
     {"id": "shopping-list", "name": "Shopping list", "status": "built, passed Debug APK #51", "files": ["lib/services/shopping_list.dart", "lib/screens/shopping_list_screen.dart"], "test": "test/shopping_list_test.dart"},
     {"id": "lap-timer", "name": "Stopwatch with laps", "status": "built, passed Debug APK #52", "files": ["lib/services/lap_timer.dart", "lib/screens/lap_timer_screen.dart"], "test": "test/lap_timer_test.dart"},
-    {"id": "unit-price", "name": "Unit price comparer", "status": "pending build", "files": ["lib/services/unit_price.dart", "lib/screens/unit_price_screen.dart"], "test": "test/unit_price_test.dart"}
+    {"id": "unit-price", "name": "Unit price comparer", "status": "built, passed Debug APK #53", "files": ["lib/services/unit_price.dart", "lib/screens/unit_price_screen.dart"], "test": "test/unit_price_test.dart"},
+    {"id": "text-stats", "name": "Text stats", "status": "pending build", "files": ["lib/services/text_stats.dart", "lib/screens/text_stats_screen.dart"], "test": "test/text_stats_test.dart"}
   ]
 }
