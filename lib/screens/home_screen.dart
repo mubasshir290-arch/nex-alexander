@@ -19,6 +19,7 @@ import 'tip_calculator_screen.dart';
 import 'dice_roller_screen.dart';
 import 'shopping_list_screen.dart';
 import 'lap_timer_screen.dart';
+import 'unit_price_screen.dart';
 import 'habits_screen.dart';
 import 'memory_screen.dart';
 import 'notepad_screen.dart';
@@ -185,6 +186,12 @@ class HomeScreen extends StatelessWidget {
                     icon: 'timer',
                     accent: accent,
                     onTap: () => _go(context, const LapTimerScreen()),
+                  ),
+                  _Tile(
+                    label: 'Unit price',
+                    icon: 'info',
+                    accent: accent,
+                    onTap: () => _go(context, const UnitPriceScreen()),
                   ),
                   _Tile(
                     label: 'Settings',
