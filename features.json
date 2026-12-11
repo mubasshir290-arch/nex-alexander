@@ -20,6 +20,7 @@
     {"id": "random-picker", "name": "Random picker", "status": "built, passed Debug APK #48", "files": ["lib/services/random_picker.dart", "lib/screens/random_picker_screen.dart"], "test": "test/random_picker_test.dart"},
     {"id": "tip-calculator", "name": "Tip calculator", "status": "built, passed Debug APK #49", "files": ["lib/services/tip_calculator.dart", "lib/screens/tip_calculator_screen.dart"], "test": "test/tip_calculator_test.dart"},
     {"id": "dice-roller", "name": "Dice roller", "status": "built, passed Debug APK #50", "files": ["lib/services/dice_roller.dart", "lib/screens/dice_roller_screen.dart"], "test": "test/dice_roller_test.dart"},
-    {"id": "shopping-list", "name": "Shopping list", "status": "pending build", "files": ["lib/services/shopping_list.dart", "lib/screens/shopping_list_screen.dart"], "test": "test/shopping_list_test.dart"}
+    {"id": "shopping-list", "name": "Shopping list", "status": "built, passed Debug APK #51", "files": ["lib/services/shopping_list.dart", "lib/screens/shopping_list_screen.dart"], "test": "test/shopping_list_test.dart"},
+    {"id": "lap-timer", "name": "Stopwatch with laps", "status": "pending build", "files": ["lib/services/lap_timer.dart", "lib/screens/lap_timer_screen.dart"], "test": "test/lap_timer_test.dart"}
   ]
 }

@@ -18,6 +18,7 @@ import 'random_picker_screen.dart';
 import 'tip_calculator_screen.dart';
 import 'dice_roller_screen.dart';
 import 'shopping_list_screen.dart';
+import 'lap_timer_screen.dart';
 import 'habits_screen.dart';
 import 'memory_screen.dart';
 import 'notepad_screen.dart';
@@ -178,6 +179,12 @@ class HomeScreen extends StatelessWidget {
                     icon: 'note',
                     accent: accent,
                     onTap: () => _go(context, const ShoppingListScreen()),
+                  ),
+                  _Tile(
+                    label: 'Stopwatch',
+                    icon: 'timer',
+                    accent: accent,
+                    onTap: () => _go(context, const LapTimerScreen()),
                   ),
                   _Tile(
                     label: 'Settings',
