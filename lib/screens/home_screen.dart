@@ -22,6 +22,7 @@ import 'lap_timer_screen.dart';
 import 'unit_price_screen.dart';
 import 'text_stats_screen.dart';
 import 'percent_calc_screen.dart';
+import 'age_calc_screen.dart';
 import 'habits_screen.dart';
 import 'memory_screen.dart';
 import 'notepad_screen.dart';
@@ -206,6 +207,12 @@ class HomeScreen extends StatelessWidget {
                     icon: 'settings',
                     accent: accent,
                     onTap: () => _go(context, const PercentCalcScreen()),
+                  ),
+                  _Tile(
+                    label: 'Age calculator',
+                    icon: 'habits',
+                    accent: accent,
+                    onTap: () => _go(context, const AgeCalcScreen()),
                   ),
                   _Tile(
                     label: 'Settings',
