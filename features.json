@@ -28,6 +28,7 @@
     {"id": "age-calc", "name": "Age calculator", "status": "built, passed Debug APK #56", "files": ["lib/services/age_calc.dart", "lib/screens/age_calc_screen.dart"], "test": "test/age_calc_test.dart"},
     {"id": "countdown", "name": "Countdown to a date", "status": "built, passed Debug APK #57", "files": ["lib/services/countdown.dart", "lib/screens/countdown_screen.dart"], "test": "test/countdown_test.dart"},
     {"id": "password-generator", "name": "Password generator", "status": "built, passed Debug APK #58", "files": ["lib/services/password_generator.dart", "lib/screens/password_generator_screen.dart"], "test": "test/password_generator_test.dart"},
-    {"id": "morse", "name": "Morse code translator", "status": "pending build", "files": ["lib/services/morse.dart", "lib/screens/morse_screen.dart"], "test": "test/morse_test.dart"}
+    {"id": "morse", "name": "Morse code translator", "status": "built, passed Debug APK #59", "files": ["lib/services/morse.dart", "lib/screens/morse_screen.dart"], "test": "test/morse_test.dart"},
+    {"id": "tally", "name": "Tally counter", "status": "pending build", "files": ["lib/services/tally.dart", "lib/screens/tally_screen.dart"], "test": "test/tally_test.dart"}
   ]
 }
