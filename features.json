@@ -31,6 +31,7 @@
     {"id": "morse", "name": "Morse code translator", "status": "built, passed Debug APK #59", "files": ["lib/services/morse.dart", "lib/screens/morse_screen.dart"], "test": "test/morse_test.dart"},
     {"id": "tally", "name": "Tally counter", "status": "built, passed Debug APK #60", "files": ["lib/services/tally.dart", "lib/screens/tally_screen.dart"], "test": "test/tally_test.dart"},
     {"id": "dropship-profit", "name": "Dropshipping profit calculator", "status": "built, passed Debug APK #63", "files": ["lib/services/dropship_profit.dart", "lib/screens/dropship_screen.dart"], "test": "test/dropship_profit_test.dart"},
-    {"id": "rest-timer", "name": "Gym rest timer", "status": "pending build", "files": ["lib/services/rest_timer.dart", "lib/screens/rest_timer_screen.dart"], "test": "test/rest_timer_test.dart"}
+    {"id": "rest-timer", "name": "Gym rest timer", "status": "built, passed Debug APK #64", "files": ["lib/services/rest_timer.dart", "lib/screens/rest_timer_screen.dart"], "test": "test/rest_timer_test.dart"},
+    {"id": "position-size", "name": "Offline position size estimate", "status": "pending build", "files": ["lib/services/position_size.dart", "lib/screens/position_size_screen.dart"], "test": "test/position_size_test.dart"}
   ]
 }

@@ -29,6 +29,7 @@ import 'password_generator_screen.dart';
 import 'morse_screen.dart';
 import 'dropship_screen.dart';
 import 'rest_timer_screen.dart';
+import 'position_size_screen.dart';
 import 'tally_screen.dart';
 import 'habits_screen.dart';
 import 'memory_screen.dart';
@@ -250,6 +251,12 @@ class HomeScreen extends StatelessWidget {
                     icon: 'timer',
                     accent: accent,
                     onTap: () => _go(context, const RestTimerScreen()),
+                  ),
+                  _Tile(
+                    label: 'Position size',
+                    icon: 'info',
+                    accent: accent,
+                    onTap: () => _go(context, const PositionSizeScreen()),
                   ),
                   _Tile(
                     label: 'Tally',
