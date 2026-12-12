@@ -31,6 +31,7 @@ import 'dropship_screen.dart';
 import 'rest_timer_screen.dart';
 import 'position_size_screen.dart';
 import 'workout_log_screen.dart';
+import 'trade_journal_screen.dart';
 import 'tally_screen.dart';
 import 'habits_screen.dart';
 import 'memory_screen.dart';
@@ -264,6 +265,12 @@ class HomeScreen extends StatelessWidget {
                     icon: 'check',
                     accent: accent,
                     onTap: () => _go(context, const WorkoutLogScreen()),
+                  ),
+                  _Tile(
+                    label: 'Trade journal',
+                    icon: 'habits',
+                    accent: accent,
+                    onTap: () => _go(context, const TradeJournalScreen()),
                   ),
                   _Tile(
                     label: 'Tally',
