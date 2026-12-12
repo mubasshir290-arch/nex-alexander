@@ -25,6 +25,7 @@ import 'percent_calc_screen.dart';
 import 'age_calc_screen.dart';
 import 'countdown_screen.dart';
 import 'password_generator_screen.dart';
+import 'morse_screen.dart';
 import 'habits_screen.dart';
 import 'memory_screen.dart';
 import 'notepad_screen.dart';
@@ -227,6 +228,12 @@ class HomeScreen extends StatelessWidget {
                     icon: 'lock',
                     accent: accent,
                     onTap: () => _go(context, const PasswordGeneratorScreen()),
+                  ),
+                  _Tile(
+                    label: 'Morse code',
+                    icon: 'phone',
+                    accent: accent,
+                    onTap: () => _go(context, const MorseScreen()),
                   ),
                   _Tile(
                     label: 'Settings',
