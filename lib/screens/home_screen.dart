@@ -24,6 +24,7 @@ import 'text_stats_screen.dart';
 import 'percent_calc_screen.dart';
 import 'age_calc_screen.dart';
 import 'countdown_screen.dart';
+import 'password_generator_screen.dart';
 import 'habits_screen.dart';
 import 'memory_screen.dart';
 import 'notepad_screen.dart';
@@ -220,6 +221,12 @@ class HomeScreen extends StatelessWidget {
                     icon: 'chevron',
                     accent: accent,
                     onTap: () => _go(context, const CountdownScreen()),
+                  ),
+                  _Tile(
+                    label: 'Password generator',
+                    icon: 'lock',
+                    accent: accent,
+                    onTap: () => _go(context, const PasswordGeneratorScreen()),
                   ),
                   _Tile(
                     label: 'Settings',
