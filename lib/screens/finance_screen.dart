@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -29,16 +30,16 @@ class FinanceScreen extends StatelessWidget {
               children: [
                 Text(month,
                     style: GoogleFonts.inter(
-                        fontSize: 13, color: Colors.white54)),
+                        fontSize: 13, color: AppPalette.textSecondary)),
                 const SizedBox(height: 12),
-                _Row('Income', summary.income, const Color(0xFF34C759)),
+                _Row('Income', summary.income, AppPalette.silver),
                 const SizedBox(height: 6),
-                _Row('Expenses', summary.expenses, const Color(0xFFFF453A)),
-                const Divider(color: Colors.white12, height: 22),
+                _Row('Expenses', summary.expenses, AppPalette.silver),
+                const Divider(color: AppPalette.cardFill, height: 22),
                 _Row(
                   'Profit',
                   summary.profit,
-                  summary.profit >= 0 ? accent : const Color(0xFFFF453A),
+                  summary.profit >= 0 ? accent : AppPalette.silver,
                   bold: true,
                 ),
               ],
@@ -54,13 +55,13 @@ class FinanceScreen extends StatelessWidget {
                 children: [
                   Text('Spending this month',
                       style: GoogleFonts.inter(
-                          fontSize: 13, color: Colors.white54)),
+                          fontSize: 13, color: AppPalette.textSecondary)),
                   const SizedBox(height: 10),
                   for (final e in (summary.expenseByCategory.entries.toList()
                     ..sort((a, b) => b.value.compareTo(a.value))))
                     Padding(
                       padding: const EdgeInsets.only(bottom: 6),
-                      child: _Row(e.key, e.value, Colors.white70),
+                      child: _Row(e.key, e.value, AppPalette.textSecondary),
                     ),
                 ],
               ),
@@ -76,7 +77,7 @@ class FinanceScreen extends StatelessWidget {
               child: Center(
                 child: Text('No entries yet',
                     style: GoogleFonts.inter(
-                        fontSize: 15, color: Colors.white38)),
+                        fontSize: 15, color: AppPalette.textSecondary)),
               ),
             )
           else
@@ -97,8 +98,8 @@ class FinanceScreen extends StatelessWidget {
                               style: GoogleFonts.inter(
                                   fontSize: 15,
                                   color: e.isIncome
-                                      ? const Color(0xFF34C759)
-                                      : Colors.white),
+                                      ? AppPalette.silver
+                                      : AppPalette.textPrimary),
                             ),
                             const SizedBox(height: 3),
                             Text(
@@ -107,7 +108,7 @@ class FinanceScreen extends StatelessWidget {
                                 if (e.note.isNotEmpty) e.note,
                               ].join('  ·  '),
                               style: GoogleFonts.inter(
-                                  fontSize: 12, color: Colors.white38),
+                                  fontSize: 12, color: AppPalette.textSecondary),
                             ),
                           ],
                         ),
@@ -116,7 +117,7 @@ class FinanceScreen extends StatelessWidget {
                         onTap: () =>
                             context.read<FinanceProvider>().remove(e.id),
                         child: const NexIcon('trash',
-                            color: Colors.white38, size: 20),
+                            color: AppPalette.textSecondary, size: 20),
                       ),
                     ],
                   ),
@@ -145,7 +146,7 @@ class FinanceScreen extends StatelessWidget {
   Future<void> _openAddSheet(BuildContext context) async {
     await showModalBottomSheet<void>(
       context: context,
-      backgroundColor: const Color(0xFF1C1C1E),
+      backgroundColor: AppPalette.silver,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -240,7 +241,7 @@ class _AddEntryFormState extends State<_AddEntryForm> {
           const SizedBox(height: 8),
           Text(_error!,
               style: GoogleFonts.inter(
-                  fontSize: 13, color: const Color(0xFFFF453A))),
+                  fontSize: 13, color: AppPalette.silver)),
         ],
         const SizedBox(height: 16),
         Align(
@@ -278,13 +279,13 @@ class _TypeChip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
-          color: selected ? accent.withOpacity(0.2) : Colors.white10,
+          color: selected ? accent.withOpacity(0.2) : AppPalette.cardFill,
         ),
         child: Text(label,
             style: GoogleFonts.inter(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
-                color: selected ? accent : Colors.white70)),
+                color: selected ? accent : AppPalette.textSecondary)),
       ),
     );
   }
@@ -308,12 +309,12 @@ class _Field extends StatelessWidget {
       keyboardType: number
           ? const TextInputType.numberWithOptions(decimal: true)
           : TextInputType.text,
-      style: GoogleFonts.inter(fontSize: 16, color: Colors.white),
+      style: GoogleFonts.inter(fontSize: 16, color: AppPalette.textPrimary),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: GoogleFonts.inter(color: Colors.white38),
+        hintStyle: GoogleFonts.inter(color: AppPalette.textSecondary),
         filled: true,
-        fillColor: Colors.white10,
+        fillColor: AppPalette.cardFill,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,
@@ -340,7 +341,7 @@ class _Row extends StatelessWidget {
               style: GoogleFonts.inter(
                   fontSize: bold ? 17 : 15,
                   fontWeight: bold ? FontWeight.w600 : FontWeight.w400,
-                  color: Colors.white)),
+                  color: AppPalette.textPrimary)),
         ),
         Text(_FinanceMoney.format(value),
             style: GoogleFonts.inter(
@@ -369,7 +370,7 @@ class _TargetCard extends StatelessWidget {
     final today = provider.todayIncome();
     final progress = target <= 0 ? 0.0 : (today / target).clamp(0.0, 1.0);
     final hit = target > 0 && today >= target;
-    final green = const Color(0xFF34C759);
+    final green = AppPalette.silver;
 
     return PressScale(
       onTap: () => _setTarget(context),
@@ -382,7 +383,7 @@ class _TargetCard extends StatelessWidget {
                 Expanded(
                   child: Text('Today\'s income target',
                       style: GoogleFonts.inter(
-                          fontSize: 13, color: Colors.white54)),
+                          fontSize: 13, color: AppPalette.textSecondary)),
                 ),
                 Text(target <= 0 ? 'Set a goal' : 'Edit',
                     style: GoogleFonts.inter(fontSize: 13, color: accent)),
@@ -391,14 +392,14 @@ class _TargetCard extends StatelessWidget {
             const SizedBox(height: 10),
             if (target <= 0)
               Text('Set a daily income goal to track it here.',
-                  style: GoogleFonts.inter(fontSize: 14, color: Colors.white70))
+                  style: GoogleFonts.inter(fontSize: 14, color: AppPalette.textSecondary))
             else ...[
               Text(
                 '${_FinanceMoney.format(today)} of ${_FinanceMoney.format(target)}',
                 style: GoogleFonts.inter(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
-                    color: hit ? green : Colors.white),
+                    color: hit ? green : AppPalette.textPrimary),
               ),
               const SizedBox(height: 10),
               ClipRRect(
@@ -406,7 +407,7 @@ class _TargetCard extends StatelessWidget {
                 child: LinearProgressIndicator(
                   value: progress,
                   minHeight: 8,
-                  backgroundColor: Colors.white10,
+                  backgroundColor: AppPalette.cardFill,
                   valueColor:
                       AlwaysStoppedAnimation<Color>(hit ? green : accent),
                 ),
@@ -416,7 +417,7 @@ class _TargetCard extends StatelessWidget {
                 hit
                     ? 'Target reached today'
                     : '${_FinanceMoney.format(target - today)} to go',
-                style: GoogleFonts.inter(fontSize: 13, color: Colors.white54),
+                style: GoogleFonts.inter(fontSize: 13, color: AppPalette.textSecondary),
               ),
             ],
           ],
@@ -453,7 +454,7 @@ class _SectionLabel extends StatelessWidget {
           fontSize: 12,
           fontWeight: FontWeight.w600,
           letterSpacing: 0.6,
-          color: Colors.white38,
+          color: AppPalette.textSecondary,
         ),
       ),
     );

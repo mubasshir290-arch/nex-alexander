@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import '../screens/pin_lock_screen.dart';
 import '../services/pin_service.dart';
@@ -71,7 +72,9 @@ class _PinGateState extends State<PinGate> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     if (!_checked) {
-      return const ColoredBox(color: Colors.black);
+      return const DecoratedBox(
+        decoration: BoxDecoration(gradient: AppPalette.backgroundGradient),
+      );
     }
     return Stack(
       fit: StackFit.expand,

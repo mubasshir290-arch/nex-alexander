@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -58,11 +59,11 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(_expr.isEmpty ? '0' : _expr,
-                      style: GoogleFonts.inter(fontSize: 22, color: Colors.white54)),
+                      style: GoogleFonts.inter(fontSize: 22, color: AppPalette.textSecondary)),
                   const SizedBox(height: 8),
                   Text(_result,
                       style: GoogleFonts.inter(
-                          fontSize: 44, fontWeight: FontWeight.w300, color: Colors.white)),
+                          fontSize: 44, fontWeight: FontWeight.w300, color: AppPalette.textPrimary)),
                 ],
               ),
             ),
@@ -122,13 +123,13 @@ class _Key extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: highlight ? accent.withOpacity(0.25) : Colors.white10,
+          color: highlight ? accent.withOpacity(0.25) : AppPalette.cardFill,
         ),
         child: Text(label,
             style: GoogleFonts.inter(
                 fontSize: 24,
                 fontWeight: FontWeight.w500,
-                color: highlight ? accent : Colors.white)),
+                color: highlight ? accent : AppPalette.textPrimary)),
       ),
     );
   }

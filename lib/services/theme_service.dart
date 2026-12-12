@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../theme/app_palette.dart';
 
 class ThemeService {
   static const _key = 'accent_color';
-  static const _defaultAccent = Color(0xFF00E5FF);
+  static const _defaultAccent = AppPalette.silver;
   static Color _accent = _defaultAccent;
 
   static Color get accent => _accent;

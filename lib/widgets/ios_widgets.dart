@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../providers/theme_provider.dart';
+import '../theme/app_palette.dart';
 import 'nex_icon.dart';
 
 /// Rounded, subtly translucent surface used across Nex (iOS grouped-card feel).
@@ -26,9 +27,9 @@ class GlassCard extends StatelessWidget {
     final box = Container(
       padding: padding,
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.07),
+        color: AppPalette.cardFill,
         borderRadius: BorderRadius.circular(radius),
-        border: Border.all(color: Colors.white.withOpacity(0.08)),
+        border: Border.all(color: AppPalette.cardBorder),
       ),
       child: child,
     );
@@ -108,7 +109,7 @@ class NexPage extends StatelessWidget {
     final accent = context.watch<ThemeProvider>().accent;
     final canPop = Navigator.of(context).canPop();
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: AppPalette.transparent,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -144,7 +145,7 @@ class NexPage extends StatelessWidget {
                 style: GoogleFonts.inter(
                   fontSize: 34,
                   fontWeight: FontWeight.w700,
-                  color: Colors.white,
+                  color: AppPalette.textPrimary,
                   letterSpacing: -0.5,
                 ),
               ),

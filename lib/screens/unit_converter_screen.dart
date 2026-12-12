@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -89,7 +90,7 @@ class _UnitConverterScreenState extends State<UnitConverterScreen> {
                   keyboardType: const TextInputType.numberWithOptions(
                       decimal: true, signed: true),
                   onChanged: (_) => setState(() {}),
-                  style: GoogleFonts.inter(fontSize: 24, color: Colors.white),
+                  style: GoogleFonts.inter(fontSize: 24, color: AppPalette.textPrimary),
                   decoration: const InputDecoration(border: InputBorder.none),
                 ),
                 const SizedBox(height: 8),
@@ -143,14 +144,14 @@ class _UnitPicker extends StatelessWidget {
         SizedBox(
           width: 60,
           child: Text(label,
-              style: GoogleFonts.inter(fontSize: 13, color: Colors.white54)),
+              style: GoogleFonts.inter(fontSize: 13, color: AppPalette.textSecondary)),
         ),
         Expanded(
           child: DropdownButton<Unit>(
             value: value,
             isExpanded: true,
-            dropdownColor: const Color(0xFF1C1C1E),
-            style: GoogleFonts.inter(fontSize: 16, color: Colors.white),
+            dropdownColor: AppPalette.silver,
+            style: GoogleFonts.inter(fontSize: 16, color: AppPalette.textPrimary),
             underline: const SizedBox.shrink(),
             items: [
               for (final u in units)
@@ -187,13 +188,13 @@ class _Chip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
-          color: selected ? accent.withOpacity(0.2) : Colors.white10,
+          color: selected ? accent.withOpacity(0.2) : AppPalette.cardFill,
         ),
         child: Text(label,
             style: GoogleFonts.inter(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
-                color: selected ? accent : Colors.white70)),
+                color: selected ? accent : AppPalette.textSecondary)),
       ),
     );
   }

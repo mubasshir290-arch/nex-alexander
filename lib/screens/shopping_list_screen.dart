@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -80,10 +81,10 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                   child: TextField(
                     controller: _input,
                     onSubmitted: (_) => _add(),
-                    style: GoogleFonts.inter(fontSize: 16, color: Colors.white),
+                    style: GoogleFonts.inter(fontSize: 16, color: AppPalette.textPrimary),
                     decoration: InputDecoration(
                       hintText: 'Add an item',
-                      hintStyle: GoogleFonts.inter(color: Colors.white38),
+                      hintStyle: GoogleFonts.inter(color: AppPalette.textSecondary),
                       border: InputBorder.none,
                     ),
                   ),
@@ -98,7 +99,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                     ),
                     child: Text('Add',
                         style: GoogleFonts.inter(
-                            fontWeight: FontWeight.w600, color: Colors.black)),
+                            fontWeight: FontWeight.w600, color: AppPalette.backgroundStart)),
                   ),
                 ),
               ],
@@ -108,12 +109,12 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(6, 12, 6, 0),
               child: Text(_error!,
-                  style: GoogleFonts.inter(fontSize: 14, color: Colors.white54)),
+                  style: GoogleFonts.inter(fontSize: 14, color: AppPalette.textSecondary)),
             ),
           if (_loaded && _items.isNotEmpty) ...[
             const SizedBox(height: 12),
             Text('${ShoppingList.remaining(_items)} left',
-                style: GoogleFonts.inter(fontSize: 14, color: Colors.white54)),
+                style: GoogleFonts.inter(fontSize: 14, color: AppPalette.textSecondary)),
             const SizedBox(height: 8),
             for (var i = 0; i < _items.length; i++)
               Padding(
@@ -128,7 +129,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                             _items[i].name,
                             style: GoogleFonts.inter(
                               fontSize: 16,
-                              color: _items[i].done ? Colors.white38 : Colors.white,
+                              color: _items[i].done ? AppPalette.textSecondary : AppPalette.textPrimary,
                               decoration: _items[i].done
                                   ? TextDecoration.lineThrough
                                   : TextDecoration.none,
@@ -139,7 +140,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
                       GestureDetector(
                         onTap: () => _remove(i),
                         child: Text('Remove',
-                            style: GoogleFonts.inter(fontSize: 14, color: Colors.white54)),
+                            style: GoogleFonts.inter(fontSize: 14, color: AppPalette.textSecondary)),
                       ),
                     ],
                   ),

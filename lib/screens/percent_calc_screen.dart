@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -32,10 +33,10 @@ class _PercentCalcScreenState extends State<PercentCalcScreen> {
         controller: c,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         onChanged: (_) => setState(() {}),
-        style: GoogleFonts.inter(fontSize: 16, color: Colors.white),
+        style: GoogleFonts.inter(fontSize: 16, color: AppPalette.textPrimary),
         decoration: InputDecoration(
           hintText: hint,
-          hintStyle: GoogleFonts.inter(color: Colors.white38),
+          hintStyle: GoogleFonts.inter(color: AppPalette.textSecondary),
           border: InputBorder.none,
         ),
       );
@@ -48,7 +49,7 @@ class _PercentCalcScreenState extends State<PercentCalcScreen> {
           children: [
             Text(title,
                 style: GoogleFonts.inter(
-                    fontSize: 16, fontWeight: FontWeight.w600, color: Colors.white)),
+                    fontSize: 16, fontWeight: FontWeight.w600, color: AppPalette.textPrimary)),
             const SizedBox(height: 8),
             _field(a, hintA),
             _field(b, hintB),

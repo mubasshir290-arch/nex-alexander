@@ -5,14 +5,14 @@ import 'package:flutter_svg/flutter_svg.dart';
 class NexIcon extends StatelessWidget {
   final String name;
   final double size;
-  final Color color;
+  final Color? color;
   final double stroke;
 
   const NexIcon(
     this.name, {
     super.key,
     this.size = 24,
-    this.color = Colors.white,
+    this.color,
     this.stroke = 1.8,
   });
 
@@ -62,8 +62,8 @@ class NexIcon extends StatelessWidget {
         '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M16 14.5h2"/><path d="M7 6l9-3"/>',
   };
 
-  String _svg() {
-    final hex = (color.value & 0xFFFFFF).toRadixString(16).padLeft(6, '0');
+  String _svg(Color themeColor) {
+    final hex = (themeColor.value & 0xFFFFFF).toRadixString(16).padLeft(6, '0');
     final shape = _shapes[name] ?? '';
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" '
         'fill="none" stroke="#$hex" stroke-width="$stroke" '
@@ -72,6 +72,7 @@ class NexIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SvgPicture.string(_svg(), width: size, height: size);
+    final themeColor = color ?? Theme.of(context).colorScheme.primary;
+    return SvgPicture.string(_svg(themeColor), width: size, height: size);
   }
 }

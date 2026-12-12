@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -32,23 +33,23 @@ class _DropshipScreenState extends State<DropshipScreen> {
         controller: c,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         onChanged: (_) => setState(() {}),
-        style: GoogleFonts.inter(fontSize: 16, color: Colors.white),
+        style: GoogleFonts.inter(fontSize: 16, color: AppPalette.textPrimary),
         decoration: InputDecoration(
           hintText: hint,
-          hintStyle: GoogleFonts.inter(color: Colors.white38),
+          hintStyle: GoogleFonts.inter(color: AppPalette.textSecondary),
           border: InputBorder.none,
         ),
       );
 
   String _money(double v) => NumberFormat.currency(symbol: '₹', decimalDigits: 2).format(v);
 
-  Widget _row(String label, String value, {Color color = Colors.white}) => Padding(
+  Widget _row(String label, String value, {Color color = AppPalette.textPrimary}) => Padding(
         padding: const EdgeInsets.symmetric(vertical: 6),
         child: Row(
           children: [
             Expanded(
               child: Text(label,
-                  style: GoogleFonts.inter(fontSize: 15, color: Colors.white54)),
+                  style: GoogleFonts.inter(fontSize: 15, color: AppPalette.textSecondary)),
             ),
             Text(value,
                 style: GoogleFonts.inter(
@@ -107,7 +108,7 @@ class _DropshipScreenState extends State<DropshipScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6),
               child: Text(error,
-                  style: GoogleFonts.inter(fontSize: 14, color: Colors.white54)),
+                  style: GoogleFonts.inter(fontSize: 14, color: AppPalette.textSecondary)),
             )
           else if (r != null)
             GlassCard(

@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
@@ -208,7 +209,7 @@ class _PinLockScreenState extends State<PinLockScreen>
         : _message;
 
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: AppPalette.transparent,
       body: SafeArea(
         child: Column(
           children: [
@@ -220,7 +221,7 @@ class _PinLockScreenState extends State<PinLockScreen>
               style: GoogleFonts.inter(
                 fontSize: 22,
                 fontWeight: FontWeight.w600,
-                color: Colors.white,
+                color: AppPalette.textPrimary,
               ),
             ),
             const SizedBox(height: 10),
@@ -230,7 +231,7 @@ class _PinLockScreenState extends State<PinLockScreen>
                 message,
                 style: GoogleFonts.inter(
                   fontSize: 14,
-                  color: const Color(0xFFFF453A),
+                  color: AppPalette.silver,
                 ),
               ),
             ),
@@ -254,9 +255,9 @@ class _PinLockScreenState extends State<PinLockScreen>
                     height: 16,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: filled ? accent : Colors.transparent,
+                      color: filled ? accent : AppPalette.transparent,
                       border: Border.all(
-                        color: filled ? accent : Colors.white38,
+                        color: filled ? accent : AppPalette.textSecondary,
                         width: 1.5,
                       ),
                     ),
@@ -300,7 +301,7 @@ class _PinLockScreenState extends State<PinLockScreen>
             style: GoogleFonts.inter(
               fontSize: 30,
               fontWeight: FontWeight.w300,
-              color: Colors.white,
+              color: AppPalette.textPrimary,
             ),
           ),
         );
@@ -337,7 +338,7 @@ class _PinLockScreenState extends State<PinLockScreen>
           _Key(
             filled: false,
             onTap: _backspace,
-            child: const NexIcon('backspace', color: Colors.white70, size: 28),
+            child: const NexIcon('backspace', color: AppPalette.textSecondary, size: 28),
           ),
         ]),
       ],
@@ -363,7 +364,7 @@ class _Key extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: filled ? Colors.white.withOpacity(0.09) : Colors.transparent,
+          color: filled ? AppPalette.textPrimary.withOpacity(0.09) : AppPalette.transparent,
         ),
         child: child,
       ),

@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -59,10 +60,10 @@ class _BillSplitScreenState extends State<BillSplitScreen> {
                   controller: _total,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   onChanged: (_) => setState(() {}),
-                  style: GoogleFonts.inter(fontSize: 22, color: Colors.white),
+                  style: GoogleFonts.inter(fontSize: 22, color: AppPalette.textPrimary),
                   decoration: InputDecoration(
                     hintText: 'Bill total',
-                    hintStyle: GoogleFonts.inter(color: Colors.white38),
+                    hintStyle: GoogleFonts.inter(color: AppPalette.textSecondary),
                     border: InputBorder.none,
                   ),
                 ),
@@ -70,10 +71,10 @@ class _BillSplitScreenState extends State<BillSplitScreen> {
                 TextField(
                   controller: _names,
                   onChanged: (_) => setState(() {}),
-                  style: GoogleFonts.inter(fontSize: 16, color: Colors.white),
+                  style: GoogleFonts.inter(fontSize: 16, color: AppPalette.textPrimary),
                   decoration: InputDecoration(
                     hintText: 'Names, separated by commas',
-                    hintStyle: GoogleFonts.inter(color: Colors.white38),
+                    hintStyle: GoogleFonts.inter(color: AppPalette.textSecondary),
                     border: InputBorder.none,
                   ),
                 ),
@@ -85,7 +86,7 @@ class _BillSplitScreenState extends State<BillSplitScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6),
               child: Text(error,
-                  style: GoogleFonts.inter(fontSize: 14, color: Colors.white54)),
+                  style: GoogleFonts.inter(fontSize: 14, color: AppPalette.textSecondary)),
             )
           else
             GlassCard(
@@ -99,7 +100,7 @@ class _BillSplitScreenState extends State<BillSplitScreen> {
                         children: [
                           Expanded(
                             child: Text(names[i],
-                                style: GoogleFonts.inter(fontSize: 16, color: Colors.white)),
+                                style: GoogleFonts.inter(fontSize: 16, color: AppPalette.textPrimary)),
                           ),
                           Text(_money(shares[i]),
                               style: GoogleFonts.inter(
@@ -107,15 +108,15 @@ class _BillSplitScreenState extends State<BillSplitScreen> {
                         ],
                       ),
                     ),
-                  const Divider(color: Colors.white12, height: 18),
+                  const Divider(color: AppPalette.cardFill, height: 18),
                   Row(
                     children: [
                       Expanded(
                         child: Text('Total',
-                            style: GoogleFonts.inter(fontSize: 14, color: Colors.white54)),
+                            style: GoogleFonts.inter(fontSize: 14, color: AppPalette.textSecondary)),
                       ),
                       Text(_money(total!),
-                          style: GoogleFonts.inter(fontSize: 14, color: Colors.white54)),
+                          style: GoogleFonts.inter(fontSize: 14, color: AppPalette.textSecondary)),
                     ],
                   ),
                 ],

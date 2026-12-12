@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -50,14 +51,14 @@ class _PasswordGeneratorScreenState extends State<PasswordGeneratorScreen> {
               padding: const EdgeInsets.symmetric(vertical: 12),
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: selected ? accent : Colors.white10,
+                color: selected ? accent : AppPalette.cardFill,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(label,
                   style: GoogleFonts.inter(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
-                      color: selected ? Colors.black : Colors.white)),
+                      color: selected ? AppPalette.backgroundStart : AppPalette.textPrimary)),
             ),
           ),
         ),
@@ -82,7 +83,7 @@ class _PasswordGeneratorScreenState extends State<PasswordGeneratorScreen> {
           ),
           const SizedBox(height: 16),
           Text('Length: $_length',
-              style: GoogleFonts.inter(fontSize: 14, color: Colors.white54)),
+              style: GoogleFonts.inter(fontSize: 14, color: AppPalette.textSecondary)),
           Slider(
             value: _length.toDouble(),
             min: 8,
@@ -120,11 +121,11 @@ class _PasswordGeneratorScreenState extends State<PasswordGeneratorScreen> {
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: Colors.white10,
+                      color: AppPalette.cardFill,
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: Text('Generate again',
-                        style: GoogleFonts.inter(fontSize: 16, color: Colors.white)),
+                        style: GoogleFonts.inter(fontSize: 16, color: AppPalette.textPrimary)),
                   ),
                 ),
               ),
@@ -144,7 +145,7 @@ class _PasswordGeneratorScreenState extends State<PasswordGeneratorScreen> {
                     ),
                     child: Text(_copied ? 'Copied' : 'Copy',
                         style: GoogleFonts.inter(
-                            fontSize: 16, fontWeight: FontWeight.w600, color: Colors.black)),
+                            fontSize: 16, fontWeight: FontWeight.w600, color: AppPalette.backgroundStart)),
                   ),
                 ),
               ),

@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/cupertino.dart'
     show CupertinoAlertDialog, CupertinoDialogAction, showCupertinoDialog;
 import 'package:flutter/material.dart';
@@ -43,17 +44,17 @@ class HabitsScreen extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  NexIcon('habits', color: Colors.white24, size: 56),
+                  NexIcon('habits', color: AppPalette.textSecondary, size: 56),
                   const SizedBox(height: 14),
                   Text('No habits yet',
                       style: GoogleFonts.inter(
                           fontSize: 17,
                           fontWeight: FontWeight.w600,
-                          color: Colors.white70)),
+                          color: AppPalette.textSecondary)),
                   const SizedBox(height: 4),
                   Text('Tap + to add your first one',
                       style: GoogleFonts.inter(
-                          fontSize: 14, color: Colors.white38)),
+                          fontSize: 14, color: AppPalette.textSecondary)),
                 ],
               ),
             )
@@ -86,20 +87,20 @@ class _Summary extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Today',
-              style: GoogleFonts.inter(fontSize: 13, color: Colors.white54)),
+              style: GoogleFonts.inter(fontSize: 13, color: AppPalette.textSecondary)),
           const SizedBox(height: 4),
           Text('$done of $total done',
               style: GoogleFonts.inter(
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
-                  color: Colors.white)),
+                  color: AppPalette.textPrimary)),
           const SizedBox(height: 12),
           ClipRRect(
             borderRadius: BorderRadius.circular(4),
             child: LinearProgressIndicator(
               value: total == 0 ? 0 : done / total,
               minHeight: 6,
-              backgroundColor: Colors.white12,
+              backgroundColor: AppPalette.cardFill,
               valueColor: AlwaysStoppedAnimation<Color>(accent),
             ),
           ),
@@ -152,10 +153,10 @@ class _HabitRow extends StatelessWidget {
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 22),
         decoration: BoxDecoration(
-          color: const Color(0xFFFF453A).withOpacity(0.2),
+          color: AppPalette.silver.withOpacity(0.2),
           borderRadius: BorderRadius.circular(20),
         ),
-        child: const NexIcon('trash', color: Color(0xFFFF453A), size: 26),
+        child: const NexIcon('trash', color: AppPalette.silver, size: 26),
       ),
       child: GlassCard(
         child: Row(
@@ -168,16 +169,16 @@ class _HabitRow extends StatelessWidget {
                 height: 34,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: done ? accent : Colors.transparent,
+                  color: done ? accent : AppPalette.transparent,
                   border: Border.all(
-                    color: done ? accent : Colors.white30,
+                    color: done ? accent : AppPalette.textSecondary,
                     width: 2,
                   ),
                 ),
                 child: done
                     ? const Center(
                         child: NexIcon('check',
-                            color: Colors.black, size: 18, stroke: 2.6),
+                            color: AppPalette.backgroundStart, size: 18, stroke: 2.6),
                       )
                     : null,
               ),
@@ -193,18 +194,18 @@ class _HabitRow extends StatelessWidget {
                       style: GoogleFonts.inter(
                           fontSize: 17,
                           fontWeight: FontWeight.w500,
-                          color: Colors.white)),
+                          color: AppPalette.textPrimary)),
                   const SizedBox(height: 6),
                   Row(
                     children: [
                       NexIcon('flame',
-                          color: streak > 0 ? accent : Colors.white24,
+                          color: streak > 0 ? accent : AppPalette.textSecondary,
                           size: 15),
                       const SizedBox(width: 4),
                       Text(
                         streak == 1 ? '1 day' : '$streak days',
                         style: GoogleFonts.inter(
-                            fontSize: 13, color: Colors.white54),
+                            fontSize: 13, color: AppPalette.textSecondary),
                       ),
                     ],
                   ),
@@ -223,7 +224,7 @@ class _HabitRow extends StatelessWidget {
                       color: habit.completedOn(
                               DateTime(now.year, now.month, now.day - i))
                           ? accent
-                          : Colors.white12,
+                          : AppPalette.cardFill,
                     ),
                   ),
               ],

@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -40,13 +41,13 @@ class CallsScreen extends StatelessWidget {
                         style: GoogleFonts.inter(
                             fontSize: 17,
                             fontWeight: FontWeight.w600,
-                            color: Colors.white),
+                            color: AppPalette.textPrimary),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         'Nex sees incoming calls and logs them. Calls still ring normally.',
                         style: GoogleFonts.inter(
-                            fontSize: 13, color: Colors.white54),
+                            fontSize: 13, color: AppPalette.textSecondary),
                       ),
                     ],
                   ),
@@ -80,13 +81,13 @@ class CallsScreen extends StatelessWidget {
                         style: GoogleFonts.inter(
                             fontSize: 17,
                             fontWeight: FontWeight.w600,
-                            color: Colors.white),
+                            color: AppPalette.textPrimary),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         'Only numbers on your list below are answered. Nex says a short greeting and hangs up.',
                         style: GoogleFonts.inter(
-                            fontSize: 13, color: Colors.white54),
+                            fontSize: 13, color: AppPalette.textSecondary),
                       ),
                     ],
                   ),
@@ -113,7 +114,7 @@ class CallsScreen extends StatelessWidget {
               child: GlassCard(
                 child: Text('No numbers yet. Calls from unknown numbers keep ringing.',
                     style: GoogleFonts.inter(
-                        fontSize: 14, color: Colors.white54)),
+                        fontSize: 14, color: AppPalette.textSecondary)),
               ),
             )
           else
@@ -128,13 +129,13 @@ class CallsScreen extends StatelessWidget {
                       Expanded(
                         child: Text(n,
                             style: GoogleFonts.inter(
-                                fontSize: 15, color: Colors.white)),
+                                fontSize: 15, color: AppPalette.textPrimary)),
                       ),
                       PressScale(
                         onTap: () => context.read<CallsProvider>().disallow(n),
                         child: Text('Remove',
                             style: GoogleFonts.inter(
-                                fontSize: 14, color: Colors.white54)),
+                                fontSize: 14, color: AppPalette.textSecondary)),
                       ),
                     ],
                   ),
@@ -157,7 +158,7 @@ class CallsScreen extends StatelessWidget {
               child: Center(
                 child: Text('No calls logged yet',
                     style: GoogleFonts.inter(
-                        fontSize: 15, color: Colors.white38)),
+                        fontSize: 15, color: AppPalette.textSecondary)),
               ),
             )
           else
@@ -178,13 +179,13 @@ class CallsScreen extends StatelessWidget {
                           Text(
                             e.text,
                             style: GoogleFonts.inter(
-                                fontSize: 15, color: Colors.white),
+                                fontSize: 15, color: AppPalette.textPrimary),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             DateFormat('MMM d, h:mm a').format(e.time),
                             style: GoogleFonts.inter(
-                                fontSize: 12, color: Colors.white38),
+                                fontSize: 12, color: AppPalette.textSecondary),
                           ),
                         ],
                       ),
@@ -234,7 +235,7 @@ class _SectionLabel extends StatelessWidget {
           fontSize: 12,
           fontWeight: FontWeight.w600,
           letterSpacing: 0.6,
-          color: Colors.white38,
+          color: AppPalette.textSecondary,
         ),
       ),
     );
@@ -273,14 +274,14 @@ class _DebugCardState extends State<_DebugCard> {
               Expanded(
                 child: Text('Diagnostics',
                     style: GoogleFonts.inter(
-                        fontSize: 13, color: Colors.white54)),
+                        fontSize: 13, color: AppPalette.textSecondary)),
               ),
               PressScale(
                 onTap: () async {
                   await _load();
                 },
                 child: Text('Refresh',
-                    style: GoogleFonts.inter(fontSize: 14, color: Colors.white)),
+                    style: GoogleFonts.inter(fontSize: 14, color: AppPalette.textPrimary)),
               ),
               const SizedBox(width: 16),
               PressScale(
@@ -289,7 +290,7 @@ class _DebugCardState extends State<_DebugCard> {
                   await _load();
                 },
                 child: Text('Clear',
-                    style: GoogleFonts.inter(fontSize: 14, color: Colors.white54)),
+                    style: GoogleFonts.inter(fontSize: 14, color: AppPalette.textSecondary)),
               ),
             ],
           ),
@@ -297,7 +298,7 @@ class _DebugCardState extends State<_DebugCard> {
           Text(
             _log.isEmpty ? 'No log yet' : _log,
             style: const TextStyle(
-                fontFamily: 'monospace', fontSize: 12, color: Colors.white70),
+                fontFamily: 'monospace', fontSize: 12, color: AppPalette.textSecondary),
           ),
         ],
       ),

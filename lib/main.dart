@@ -15,13 +15,16 @@ import 'services/theme_service.dart';
 import 'services/notification_service.dart';
 import 'screens/home_screen.dart';
 import 'widgets/pin_gate.dart';
+import 'theme/app_palette.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    statusBarColor: Colors.transparent,
+    statusBarColor: AppPalette.backgroundStart,
     statusBarIconBrightness: Brightness.light,
+    systemNavigationBarColor: AppPalette.backgroundStart,
+    systemNavigationBarIconBrightness: Brightness.light,
   ));
   try { await NotificationService.init(); } catch (_) {}
   await ThemeService.load();
@@ -54,8 +57,12 @@ class NexApp extends StatelessWidget {
             debugShowCheckedModeBanner: false,
             theme: theme.themeData,
             // PinGate sits above the Navigator so the lock covers every screen.
-            builder: (context, child) =>
-                PinGate(child: child ?? const SizedBox.shrink()),
+            builder: (context, child) => DecoratedBox(
+              decoration: const BoxDecoration(
+                gradient: AppPalette.backgroundGradient,
+              ),
+              child: PinGate(child: child ?? const SizedBox.shrink()),
+            ),
             home: const HomeScreen(),
           );
         },

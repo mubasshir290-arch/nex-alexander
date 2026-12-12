@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -57,7 +58,7 @@ class _AgeCalcScreenState extends State<AgeCalcScreen> {
               ),
               child: Text(birth == null ? 'Pick your birth date' : 'Change birth date',
                   style: GoogleFonts.inter(
-                      fontSize: 16, fontWeight: FontWeight.w600, color: Colors.black)),
+                      fontSize: 16, fontWeight: FontWeight.w600, color: AppPalette.backgroundStart)),
             ),
           ),
           const SizedBox(height: 16),
@@ -65,7 +66,7 @@ class _AgeCalcScreenState extends State<AgeCalcScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6),
               child: Text(error,
-                  style: GoogleFonts.inter(fontSize: 14, color: Colors.white54)),
+                  style: GoogleFonts.inter(fontSize: 14, color: AppPalette.textSecondary)),
             )
           else if (age != null)
             GlassCard(
@@ -76,7 +77,7 @@ class _AgeCalcScreenState extends State<AgeCalcScreen> {
                           fontSize: 36, fontWeight: FontWeight.w700, color: accent)),
                   const SizedBox(height: 6),
                   Text('${age.months} months, ${age.days} days',
-                      style: GoogleFonts.inter(fontSize: 18, color: Colors.white54)),
+                      style: GoogleFonts.inter(fontSize: 18, color: AppPalette.textSecondary)),
                 ],
               ),
             ),

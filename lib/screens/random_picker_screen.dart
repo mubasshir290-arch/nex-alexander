@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -52,10 +53,10 @@ class _RandomPickerScreenState extends State<RandomPickerScreen> {
           GlassCard(
             child: TextField(
               controller: _options,
-              style: GoogleFonts.inter(fontSize: 16, color: Colors.white),
+              style: GoogleFonts.inter(fontSize: 16, color: AppPalette.textPrimary),
               decoration: InputDecoration(
                 hintText: 'Options, separated by commas',
-                hintStyle: GoogleFonts.inter(color: Colors.white38),
+                hintStyle: GoogleFonts.inter(color: AppPalette.textSecondary),
                 border: InputBorder.none,
               ),
             ),
@@ -72,7 +73,7 @@ class _RandomPickerScreenState extends State<RandomPickerScreen> {
               alignment: Alignment.center,
               child: Text('Pick one',
                   style: GoogleFonts.inter(
-                      fontSize: 16, fontWeight: FontWeight.w600, color: Colors.black)),
+                      fontSize: 16, fontWeight: FontWeight.w600, color: AppPalette.backgroundStart)),
             ),
           ),
           const SizedBox(height: 16),
@@ -80,14 +81,14 @@ class _RandomPickerScreenState extends State<RandomPickerScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6),
               child: Text(_error!,
-                  style: GoogleFonts.inter(fontSize: 14, color: Colors.white54)),
+                  style: GoogleFonts.inter(fontSize: 14, color: AppPalette.textSecondary)),
             )
           else if (_result != null)
             GlassCard(
               child: Column(
                 children: [
                   Text('Picked for you',
-                      style: GoogleFonts.inter(fontSize: 14, color: Colors.white54)),
+                      style: GoogleFonts.inter(fontSize: 14, color: AppPalette.textSecondary)),
                   const SizedBox(height: 8),
                   Text(_result!,
                       textAlign: TextAlign.center,

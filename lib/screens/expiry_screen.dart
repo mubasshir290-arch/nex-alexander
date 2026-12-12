@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -32,7 +33,7 @@ class ExpiryScreen extends StatelessWidget {
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     letterSpacing: 0.6,
-                    color: Colors.white38)),
+                    color: AppPalette.textSecondary)),
           ),
           if (!provider.loaded)
             const SizedBox.shrink()
@@ -41,7 +42,7 @@ class ExpiryScreen extends StatelessWidget {
               padding: const EdgeInsets.only(top: 40),
               child: Center(
                 child: Text('Nothing tracked yet',
-                    style: GoogleFonts.inter(fontSize: 15, color: Colors.white38)),
+                    style: GoogleFonts.inter(fontSize: 15, color: AppPalette.textSecondary)),
               ),
             )
           else
@@ -57,7 +58,7 @@ class ExpiryScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(e.name,
-                                style: GoogleFonts.inter(fontSize: 15, color: Colors.white)),
+                                style: GoogleFonts.inter(fontSize: 15, color: AppPalette.textPrimary)),
                             const SizedBox(height: 3),
                             Text(
                               '${DateFormat('d MMM yyyy').format(e.expiresOn)}  ·  ${_statusText(daysLeft(e.expiresOn, now))}',
@@ -70,7 +71,7 @@ class ExpiryScreen extends StatelessWidget {
                       ),
                       PressScale(
                         onTap: () => context.read<ExpiryProvider>().remove(e.id),
-                        child: const NexIcon('trash', color: Colors.white38, size: 20),
+                        child: const NexIcon('trash', color: AppPalette.textSecondary, size: 20),
                       ),
                     ],
                   ),
@@ -99,9 +100,9 @@ class ExpiryScreen extends StatelessWidget {
   }
 
   static Color _statusColor(int days) {
-    if (days < 0) return const Color(0xFFFF453A);
-    if (days <= 30) return const Color(0xFFFF9F0A);
-    return Colors.white38;
+    if (days < 0) return AppPalette.silver;
+    if (days <= 30) return AppPalette.silver;
+    return AppPalette.textSecondary;
   }
 
   Future<void> _add(BuildContext context) async {

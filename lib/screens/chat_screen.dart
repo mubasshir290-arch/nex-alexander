@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -35,9 +36,9 @@ class _ChatScreenState extends State<ChatScreen> {
   Widget build(BuildContext context) {
     final accent = ThemeService.accent;
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: AppPalette.transparent,
       appBar: AppBar(
-        backgroundColor: Colors.black,
+        backgroundColor: AppPalette.transparent,
         title: Text('Nex', style: GoogleFonts.orbitron(color: accent, fontWeight: FontWeight.w700)),
         iconTheme: IconThemeData(color: accent),
       ),
@@ -71,12 +72,12 @@ class _ChatScreenState extends State<ChatScreen> {
                         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                         constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.75),
                         decoration: BoxDecoration(
-                          color: msg.isUser ? accent.withOpacity(0.15) : Colors.white10,
+                          color: msg.isUser ? accent.withOpacity(0.15) : AppPalette.cardFill,
                           borderRadius: BorderRadius.circular(16),
                           border: msg.isUser ? Border.all(color: accent.withOpacity(0.4)) : null,
                         ),
                         child: Text(msg.text,
-                            style: GoogleFonts.inter(color: Colors.white, fontSize: 14)),
+                            style: GoogleFonts.inter(color: AppPalette.textPrimary, fontSize: 14)),
                       ),
                     );
                   },
@@ -86,18 +87,18 @@ class _ChatScreenState extends State<ChatScreen> {
           ),
           Container(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-            color: Colors.black,
+            color: AppPalette.backgroundStart,
             child: Row(
               children: [
                 Expanded(
                   child: TextField(
                     controller: _ctrl,
-                    style: GoogleFonts.inter(color: Colors.white),
+                    style: GoogleFonts.inter(color: AppPalette.textPrimary),
                     decoration: InputDecoration(
                       hintText: 'Message Nex...',
-                      hintStyle: const TextStyle(color: Colors.white38),
+                      hintStyle: const TextStyle(color: AppPalette.textSecondary),
                       filled: true,
-                      fillColor: Colors.white10,
+                      fillColor: AppPalette.cardFill,
                       border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(24),
                           borderSide: BorderSide.none),
@@ -113,7 +114,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     width: 44, height: 44,
                     decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
                     child: const Center(
-                      child: NexIcon('send', color: Colors.black, size: 20),
+                      child: NexIcon('send', color: AppPalette.backgroundStart, size: 20),
                     ),
                   ),
                 ),

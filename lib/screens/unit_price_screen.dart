@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -31,10 +32,10 @@ class _UnitPriceScreenState extends State<UnitPriceScreen> {
         controller: c,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         onChanged: (_) => setState(() {}),
-        style: GoogleFonts.inter(fontSize: 16, color: Colors.white),
+        style: GoogleFonts.inter(fontSize: 16, color: AppPalette.textPrimary),
         decoration: InputDecoration(
           hintText: hint,
-          hintStyle: GoogleFonts.inter(color: Colors.white38),
+          hintStyle: GoogleFonts.inter(color: AppPalette.textSecondary),
           border: InputBorder.none,
         ),
       );
@@ -46,7 +47,7 @@ class _UnitPriceScreenState extends State<UnitPriceScreen> {
           children: [
             Text(title,
                 style: GoogleFonts.inter(
-                    fontSize: 16, fontWeight: FontWeight.w600, color: Colors.white)),
+                    fontSize: 16, fontWeight: FontWeight.w600, color: AppPalette.textPrimary)),
             const SizedBox(height: 8),
             _field(price, 'Price (₹)'),
             _field(qty, 'Quantity (e.g. 500 for 500 g)'),
@@ -101,17 +102,17 @@ class _UnitPriceScreenState extends State<UnitPriceScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6),
               child: Text(error,
-                  style: GoogleFonts.inter(fontSize: 14, color: Colors.white54)),
+                  style: GoogleFonts.inter(fontSize: 14, color: AppPalette.textSecondary)),
             )
           else if (ua != null && ub != null)
             GlassCard(
               child: Column(
                 children: [
                   Text('A: ₹${ua.toStringAsFixed(2)} per unit',
-                      style: GoogleFonts.inter(fontSize: 16, color: Colors.white)),
+                      style: GoogleFonts.inter(fontSize: 16, color: AppPalette.textPrimary)),
                   const SizedBox(height: 6),
                   Text('B: ₹${ub.toStringAsFixed(2)} per unit',
-                      style: GoogleFonts.inter(fontSize: 16, color: Colors.white)),
+                      style: GoogleFonts.inter(fontSize: 16, color: AppPalette.textPrimary)),
                   const SizedBox(height: 12),
                   Text(verdict ?? '',
                       textAlign: TextAlign.center,

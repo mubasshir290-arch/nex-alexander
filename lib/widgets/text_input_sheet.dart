@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -15,7 +16,7 @@ Future<String?> showTextInputSheet(
   return showModalBottomSheet<String>(
     context: context,
     isScrollControlled: true,
-    backgroundColor: const Color(0xFF1C1C1E),
+    backgroundColor: AppPalette.silver,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
@@ -71,7 +72,7 @@ class _TextInputSheetState extends State<_TextInputSheet> {
               width: 36,
               height: 5,
               decoration: BoxDecoration(
-                color: Colors.white24,
+                color: AppPalette.textSecondary,
                 borderRadius: BorderRadius.circular(3),
               ),
             ),
@@ -80,7 +81,7 @@ class _TextInputSheetState extends State<_TextInputSheet> {
           Text(
             widget.title,
             style: GoogleFonts.inter(
-                fontSize: 20, fontWeight: FontWeight.w600, color: Colors.white),
+                fontSize: 20, fontWeight: FontWeight.w600, color: AppPalette.textPrimary),
           ),
           const SizedBox(height: 14),
           TextField(
@@ -88,12 +89,12 @@ class _TextInputSheetState extends State<_TextInputSheet> {
             autofocus: true,
             textCapitalization: TextCapitalization.sentences,
             cursorColor: accent,
-            style: GoogleFonts.inter(color: Colors.white, fontSize: 17),
+            style: GoogleFonts.inter(color: AppPalette.textPrimary, fontSize: 17),
             decoration: InputDecoration(
               hintText: widget.hint,
-              hintStyle: const TextStyle(color: Colors.white38),
+              hintStyle: const TextStyle(color: AppPalette.textSecondary),
               filled: true,
-              fillColor: Colors.white10,
+              fillColor: AppPalette.cardFill,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14),
                 borderSide: BorderSide.none,
@@ -119,7 +120,7 @@ class _TextInputSheetState extends State<_TextInputSheet> {
                 style: GoogleFonts.inter(
                     fontSize: 17,
                     fontWeight: FontWeight.w600,
-                    color: Colors.black),
+                    color: AppPalette.backgroundStart),
               ),
             ),
           ),

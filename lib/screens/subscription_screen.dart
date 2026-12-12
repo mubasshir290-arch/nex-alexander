@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -31,7 +32,7 @@ class SubscriptionScreen extends StatelessWidget {
                 Expanded(
                   child: Text('Per month',
                       style: GoogleFonts.inter(
-                          fontSize: 15, color: Colors.white70)),
+                          fontSize: 15, color: AppPalette.textSecondary)),
                 ),
                 Text(_money(provider.monthlyTotal),
                     style: GoogleFonts.inter(
@@ -49,7 +50,7 @@ class SubscriptionScreen extends StatelessWidget {
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     letterSpacing: 0.6,
-                    color: Colors.white38)),
+                    color: AppPalette.textSecondary)),
           ),
           if (!provider.loaded)
             const SizedBox.shrink()
@@ -59,7 +60,7 @@ class SubscriptionScreen extends StatelessWidget {
               child: Center(
                 child: Text('No subscriptions yet',
                     style: GoogleFonts.inter(
-                        fontSize: 15, color: Colors.white38)),
+                        fontSize: 15, color: AppPalette.textSecondary)),
               ),
             )
           else
@@ -77,12 +78,12 @@ class SubscriptionScreen extends StatelessWidget {
                           children: [
                             Text(s.name,
                                 style: GoogleFonts.inter(
-                                    fontSize: 15, color: Colors.white)),
+                                    fontSize: 15, color: AppPalette.textPrimary)),
                             const SizedBox(height: 3),
                             Text(
                               '${_money(s.amount)} a month  ·  renews on day ${s.renewalDay}  ·  ${_renewalText(daysUntilRenewal(s.renewalDay, now))}',
                               style: GoogleFonts.inter(
-                                  fontSize: 12, color: Colors.white38),
+                                  fontSize: 12, color: AppPalette.textSecondary),
                             ),
                           ],
                         ),
@@ -92,7 +93,7 @@ class SubscriptionScreen extends StatelessWidget {
                             .read<SubscriptionProvider>()
                             .remove(s.id),
                         child: const NexIcon('trash',
-                            color: Colors.white38, size: 20),
+                            color: AppPalette.textSecondary, size: 20),
                       ),
                     ],
                   ),
@@ -125,7 +126,7 @@ class SubscriptionScreen extends StatelessWidget {
   Future<void> _openAddSheet(BuildContext context) async {
     await showModalBottomSheet<void>(
       context: context,
-      backgroundColor: const Color(0xFF1C1C1E),
+      backgroundColor: AppPalette.silver,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -208,7 +209,7 @@ class _AddSubscriptionFormState extends State<_AddSubscriptionForm> {
           const SizedBox(height: 8),
           Text(_error!,
               style: GoogleFonts.inter(
-                  fontSize: 13, color: const Color(0xFFFF453A))),
+                  fontSize: 13, color: AppPalette.silver)),
         ],
         const SizedBox(height: 16),
         Align(
@@ -243,12 +244,12 @@ class _Field extends StatelessWidget {
       keyboardType: number
           ? const TextInputType.numberWithOptions(decimal: true)
           : TextInputType.text,
-      style: GoogleFonts.inter(fontSize: 16, color: Colors.white),
+      style: GoogleFonts.inter(fontSize: 16, color: AppPalette.textPrimary),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: GoogleFonts.inter(color: Colors.white38),
+        hintStyle: GoogleFonts.inter(color: AppPalette.textSecondary),
         filled: true,
-        fillColor: Colors.white10,
+        fillColor: AppPalette.cardFill,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,

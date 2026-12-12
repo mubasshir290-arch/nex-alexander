@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -52,7 +53,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final accent = context.watch<ThemeProvider>().accent;
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: AppPalette.transparent,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 32, 20, 32),
@@ -67,7 +68,7 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(height: 8),
               Text(_greeting(),
                   style:
-                      GoogleFonts.inter(fontSize: 16, color: Colors.white54)),
+                      GoogleFonts.inter(fontSize: 16, color: AppPalette.textSecondary)),
               const SizedBox(height: 44),
               PressScale(
                 scale: 0.94,
@@ -273,17 +274,17 @@ class HomeScreen extends StatelessWidget {
                                 style: GoogleFonts.inter(
                                     fontSize: 17,
                                     fontWeight: FontWeight.w600,
-                                    color: Colors.white)),
+                                    color: AppPalette.textPrimary)),
                             const SizedBox(height: 2),
                             Text(
                               '${context.watch<MemoryProvider>().count} memories, never forgotten',
                               style: GoogleFonts.inter(
-                                  fontSize: 13, color: Colors.white54),
+                                  fontSize: 13, color: AppPalette.textSecondary),
                             ),
                           ],
                         ),
                       ),
-                      const NexIcon('chevron', color: Colors.white38, size: 18),
+                      const NexIcon('chevron', color: AppPalette.textSecondary, size: 18),
                     ],
                   ),
                 ),
@@ -323,7 +324,7 @@ class _Tile extends StatelessWidget {
                 style: GoogleFonts.inter(
                     fontSize: 17,
                     fontWeight: FontWeight.w600,
-                    color: Colors.white)),
+                    color: AppPalette.textPrimary)),
           ],
         ),
       ),

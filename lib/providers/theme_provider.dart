@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/theme_service.dart';
+import '../theme/app_palette.dart';
 
 class ThemeProvider extends ChangeNotifier {
   Color get accent => ThemeService.accent;
@@ -7,16 +8,26 @@ class ThemeProvider extends ChangeNotifier {
   ThemeData get themeData => ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,
-    scaffoldBackgroundColor: Colors.black,
+    scaffoldBackgroundColor: AppPalette.transparent,
     colorScheme: ColorScheme.dark(
       primary: accent,
       secondary: accent,
-      surface: Colors.black,
+      surface: AppPalette.backgroundEnd,
+      onPrimary: AppPalette.backgroundStart,
+      onSecondary: AppPalette.backgroundStart,
+      onSurface: AppPalette.textPrimary,
     ),
     appBarTheme: const AppBarTheme(
-      backgroundColor: Colors.black,
-      foregroundColor: Colors.white,
+      backgroundColor: AppPalette.backgroundStart,
+      foregroundColor: AppPalette.textPrimary,
       elevation: 0,
+    ),
+    dividerColor: AppPalette.cardBorder,
+    cardColor: AppPalette.cardFill,
+    textTheme: const TextTheme(
+      bodyLarge: TextStyle(color: AppPalette.textPrimary),
+      bodyMedium: TextStyle(color: AppPalette.textPrimary),
+      bodySmall: TextStyle(color: AppPalette.textSecondary),
     ),
   );
 

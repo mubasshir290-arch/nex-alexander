@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -35,14 +36,14 @@ class _DiceRollerScreenState extends State<DiceRollerScreen> {
               padding: const EdgeInsets.symmetric(vertical: 12),
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: selected ? accent : Colors.white10,
+                color: selected ? accent : AppPalette.cardFill,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(label,
                   style: GoogleFonts.inter(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
-                      color: selected ? Colors.black : Colors.white)),
+                      color: selected ? AppPalette.backgroundStart : AppPalette.textPrimary)),
             ),
           ),
         ),
@@ -58,7 +59,7 @@ class _DiceRollerScreenState extends State<DiceRollerScreen> {
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
         children: [
           Text('Number of dice',
-              style: GoogleFonts.inter(fontSize: 14, color: Colors.white54)),
+              style: GoogleFonts.inter(fontSize: 14, color: AppPalette.textSecondary)),
           const SizedBox(height: 8),
           Row(
             children: [
@@ -68,7 +69,7 @@ class _DiceRollerScreenState extends State<DiceRollerScreen> {
           ),
           const SizedBox(height: 16),
           Text('Sides',
-              style: GoogleFonts.inter(fontSize: 14, color: Colors.white54)),
+              style: GoogleFonts.inter(fontSize: 14, color: AppPalette.textSecondary)),
           const SizedBox(height: 8),
           Row(
             children: [
@@ -88,7 +89,7 @@ class _DiceRollerScreenState extends State<DiceRollerScreen> {
               ),
               child: Text('Roll',
                   style: GoogleFonts.inter(
-                      fontSize: 16, fontWeight: FontWeight.w600, color: Colors.black)),
+                      fontSize: 16, fontWeight: FontWeight.w600, color: AppPalette.backgroundStart)),
             ),
           ),
           const SizedBox(height: 16),
@@ -107,7 +108,7 @@ class _DiceRollerScreenState extends State<DiceRollerScreen> {
                           height: 56,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
-                            color: Colors.white10,
+                            color: AppPalette.cardFill,
                             borderRadius: BorderRadius.circular(14),
                           ),
                           child: Text('$r',
@@ -118,7 +119,7 @@ class _DiceRollerScreenState extends State<DiceRollerScreen> {
                   ),
                   const SizedBox(height: 12),
                   Text('Total ${DiceRoller.total(_rolls)}',
-                      style: GoogleFonts.inter(fontSize: 18, color: Colors.white)),
+                      style: GoogleFonts.inter(fontSize: 18, color: AppPalette.textPrimary)),
                 ],
               ),
             ),

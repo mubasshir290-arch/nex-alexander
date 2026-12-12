@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -58,7 +59,7 @@ class _LapTimerScreenState extends State<LapTimerScreen> {
               padding: const EdgeInsets.symmetric(vertical: 14),
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: primary ? accent : Colors.white10,
+                color: primary ? accent : AppPalette.cardFill,
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Text(label,
@@ -66,8 +67,8 @@ class _LapTimerScreenState extends State<LapTimerScreen> {
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                       color: primary
-                          ? Colors.black
-                          : (onTap == null ? Colors.white24 : Colors.white))),
+                          ? AppPalette.backgroundStart
+                          : (onTap == null ? AppPalette.textSecondary : AppPalette.textPrimary))),
             ),
           ),
         ),
@@ -87,7 +88,7 @@ class _LapTimerScreenState extends State<LapTimerScreen> {
           Center(
             child: Text(LapTimer.format(_watch.elapsed),
                 style: GoogleFonts.inter(
-                    fontSize: 48, fontWeight: FontWeight.w700, color: Colors.white)),
+                    fontSize: 48, fontWeight: FontWeight.w700, color: AppPalette.textPrimary)),
           ),
           const SizedBox(height: 24),
           Row(
@@ -107,10 +108,10 @@ class _LapTimerScreenState extends State<LapTimerScreen> {
                   children: [
                     Expanded(
                       child: Text('Lap ${i + 1}',
-                          style: GoogleFonts.inter(fontSize: 16, color: Colors.white54)),
+                          style: GoogleFonts.inter(fontSize: 16, color: AppPalette.textSecondary)),
                     ),
                     Text(LapTimer.format(splits[i]),
-                        style: GoogleFonts.inter(fontSize: 16, color: Colors.white)),
+                        style: GoogleFonts.inter(fontSize: 16, color: AppPalette.textPrimary)),
                     const SizedBox(width: 16),
                     Text(LapTimer.format(_laps[i]),
                         style: GoogleFonts.inter(fontSize: 16, color: accent)),

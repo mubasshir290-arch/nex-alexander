@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -27,12 +28,12 @@ class _PasswordCheckScreenState extends State<PasswordCheckScreen> {
     switch (l) {
       case StrengthLevel.veryWeak:
       case StrengthLevel.weak:
-        return const Color(0xFFFF453A);
+        return AppPalette.silver;
       case StrengthLevel.fair:
-        return const Color(0xFFFF9F0A);
+        return AppPalette.silver;
       case StrengthLevel.strong:
       case StrengthLevel.veryStrong:
-        return const Color(0xFF34C759);
+        return AppPalette.silver;
     }
   }
 
@@ -58,15 +59,15 @@ class _PasswordCheckScreenState extends State<PasswordCheckScreen> {
                   autocorrect: false,
                   enableSuggestions: false,
                   onChanged: (_) => setState(() {}),
-                  style: GoogleFonts.inter(fontSize: 18, color: Colors.white),
+                  style: GoogleFonts.inter(fontSize: 18, color: AppPalette.textPrimary),
                   decoration: InputDecoration(
                     hintText: 'Type a password',
-                    hintStyle: GoogleFonts.inter(color: Colors.white38),
+                    hintStyle: GoogleFonts.inter(color: AppPalette.textSecondary),
                     border: InputBorder.none,
                     suffixIcon: IconButton(
                       icon: Icon(
                           _hidden ? Icons.visibility_off : Icons.visibility,
-                          color: Colors.white54),
+                          color: AppPalette.textSecondary),
                       onPressed: () => setState(() => _hidden = !_hidden),
                     ),
                   ),
@@ -77,7 +78,7 @@ class _PasswordCheckScreenState extends State<PasswordCheckScreen> {
                   child: LinearProgressIndicator(
                     value: filled,
                     minHeight: 8,
-                    backgroundColor: Colors.white10,
+                    backgroundColor: AppPalette.cardFill,
                     valueColor: AlwaysStoppedAnimation<Color>(color),
                   ),
                 ),
@@ -103,7 +104,7 @@ class _PasswordCheckScreenState extends State<PasswordCheckScreen> {
                       padding: const EdgeInsets.only(bottom: 6),
                       child: Text(t,
                           style: GoogleFonts.inter(
-                              fontSize: 14, color: Colors.white70)),
+                              fontSize: 14, color: AppPalette.textSecondary)),
                     ),
                 ],
               ),

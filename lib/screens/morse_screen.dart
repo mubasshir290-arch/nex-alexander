@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -30,14 +31,14 @@ class _MorseScreenState extends State<MorseScreen> {
             padding: const EdgeInsets.symmetric(vertical: 12),
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: selected ? accent : Colors.white10,
+              color: selected ? accent : AppPalette.cardFill,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Text(label,
                 style: GoogleFonts.inter(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: selected ? Colors.black : Colors.white)),
+                    color: selected ? AppPalette.backgroundStart : AppPalette.textPrimary)),
           ),
         ),
       );
@@ -78,11 +79,11 @@ class _MorseScreenState extends State<MorseScreen> {
               minLines: 4,
               maxLines: null,
               onChanged: (_) => setState(() {}),
-              style: GoogleFonts.inter(fontSize: 16, color: Colors.white),
+              style: GoogleFonts.inter(fontSize: 16, color: AppPalette.textPrimary),
               decoration: InputDecoration(
                 hintText:
                     _encoding ? 'Type text' : 'Type Morse, e.g. ... --- ...',
-                hintStyle: GoogleFonts.inter(color: Colors.white38),
+                hintStyle: GoogleFonts.inter(color: AppPalette.textSecondary),
                 border: InputBorder.none,
               ),
             ),
@@ -93,7 +94,7 @@ class _MorseScreenState extends State<MorseScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 6),
               child: Text(error,
                   style:
-                      GoogleFonts.inter(fontSize: 14, color: Colors.white54)),
+                      GoogleFonts.inter(fontSize: 14, color: AppPalette.textSecondary)),
             )
           else if (result.isNotEmpty)
             GlassCard(

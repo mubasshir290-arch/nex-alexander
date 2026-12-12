@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -37,7 +38,7 @@ class PomodoroScreen extends StatelessWidget {
                         style: GoogleFonts.inter(
                           fontSize: 62,
                           fontWeight: FontWeight.w200,
-                          color: Colors.white,
+                          color: AppPalette.textPrimary,
                           fontFeatures: const [FontFeature.tabularFigures()],
                         ),
                       ),
@@ -45,7 +46,7 @@ class PomodoroScreen extends StatelessWidget {
                       Text(
                         _phaseName(p.phase),
                         style: GoogleFonts.inter(
-                            fontSize: 15, color: Colors.white54),
+                            fontSize: 15, color: AppPalette.textSecondary),
                       ),
                     ],
                   ),
@@ -59,9 +60,9 @@ class PomodoroScreen extends StatelessWidget {
             children: [
               _RoundButton(
                 size: 60,
-                color: Colors.white.withOpacity(0.09),
+                color: AppPalette.textPrimary.withOpacity(0.09),
                 onTap: p.reset,
-                child: const NexIcon('reset', color: Colors.white, size: 26),
+                child: const NexIcon('reset', color: AppPalette.textPrimary, size: 26),
               ),
               const SizedBox(width: 28),
               _RoundButton(
@@ -70,7 +71,7 @@ class PomodoroScreen extends StatelessWidget {
                 onTap: p.toggle,
                 child: NexIcon(
                   p.running ? 'pause' : 'play',
-                  color: Colors.black,
+                  color: AppPalette.backgroundStart,
                   size: 38,
                   stroke: 2.2,
                 ),
@@ -78,9 +79,9 @@ class PomodoroScreen extends StatelessWidget {
               const SizedBox(width: 28),
               _RoundButton(
                 size: 60,
-                color: Colors.white.withOpacity(0.09),
+                color: AppPalette.textPrimary.withOpacity(0.09),
                 onTap: p.skip,
-                child: const NexIcon('skip', color: Colors.white, size: 26),
+                child: const NexIcon('skip', color: AppPalette.textPrimary, size: 26),
               ),
             ],
           ),
@@ -94,7 +95,7 @@ class PomodoroScreen extends StatelessWidget {
                   children: [
                     Text('Today',
                         style: GoogleFonts.inter(
-                            fontSize: 13, color: Colors.white54)),
+                            fontSize: 13, color: AppPalette.textSecondary)),
                     const SizedBox(height: 4),
                     Text(
                       p.todayCount == 1
@@ -103,7 +104,7 @@ class PomodoroScreen extends StatelessWidget {
                       style: GoogleFonts.inter(
                           fontSize: 20,
                           fontWeight: FontWeight.w700,
-                          color: Colors.white),
+                          color: AppPalette.textPrimary),
                     ),
                   ],
                 ),
@@ -118,7 +119,7 @@ class PomodoroScreen extends StatelessWidget {
                           shape: BoxShape.circle,
                           color: i < p.todayCount % 4
                               ? accent
-                              : Colors.white12,
+                              : AppPalette.cardFill,
                         ),
                       ),
                   ],
@@ -158,7 +159,7 @@ class _PhasePicker extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.08),
+        color: AppPalette.textPrimary.withOpacity(0.08),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
@@ -175,8 +176,8 @@ class _PhasePicker extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: phase == current
-                        ? Colors.white.withOpacity(0.16)
-                        : Colors.transparent,
+                        ? AppPalette.textPrimary.withOpacity(0.16)
+                        : AppPalette.transparent,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
@@ -184,7 +185,7 @@ class _PhasePicker extends StatelessWidget {
                     style: GoogleFonts.inter(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
-                      color: phase == current ? accent : Colors.white54,
+                      color: phase == current ? accent : AppPalette.textSecondary,
                     ),
                   ),
                 ),
@@ -236,7 +237,7 @@ class _RingPainter extends CustomPainter {
     final track = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 10
-      ..color = Colors.white.withOpacity(0.08);
+      ..color = AppPalette.textPrimary.withOpacity(0.08);
     final arc = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 10

@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -49,10 +50,10 @@ class _CountdownScreenState extends State<CountdownScreen> {
             child: TextField(
               controller: _name,
               onChanged: (_) => setState(() {}),
-              style: GoogleFonts.inter(fontSize: 16, color: Colors.white),
+              style: GoogleFonts.inter(fontSize: 16, color: AppPalette.textPrimary),
               decoration: InputDecoration(
                 hintText: 'Event name (optional)',
-                hintStyle: GoogleFonts.inter(color: Colors.white38),
+                hintStyle: GoogleFonts.inter(color: AppPalette.textSecondary),
                 border: InputBorder.none,
               ),
             ),
@@ -69,7 +70,7 @@ class _CountdownScreenState extends State<CountdownScreen> {
               ),
               child: Text(target == null ? 'Pick a date' : 'Change date',
                   style: GoogleFonts.inter(
-                      fontSize: 16, fontWeight: FontWeight.w600, color: Colors.black)),
+                      fontSize: 16, fontWeight: FontWeight.w600, color: AppPalette.backgroundStart)),
             ),
           ),
           const SizedBox(height: 16),
@@ -80,15 +81,15 @@ class _CountdownScreenState extends State<CountdownScreen> {
                   if (name.isNotEmpty)
                     Text(name,
                         textAlign: TextAlign.center,
-                        style: GoogleFonts.inter(fontSize: 18, color: Colors.white)),
+                        style: GoogleFonts.inter(fontSize: 18, color: AppPalette.textPrimary)),
                   Text('${days.abs()}',
                       style: GoogleFonts.inter(
                           fontSize: 56, fontWeight: FontWeight.w700, color: accent)),
                   Text(Countdown.label(days),
-                      style: GoogleFonts.inter(fontSize: 16, color: Colors.white54)),
+                      style: GoogleFonts.inter(fontSize: 16, color: AppPalette.textSecondary)),
                   const SizedBox(height: 8),
                   Text('${target.day}/${target.month}/${target.year}',
-                      style: GoogleFonts.inter(fontSize: 14, color: Colors.white38)),
+                      style: GoogleFonts.inter(fontSize: 14, color: AppPalette.textSecondary)),
                 ],
               ),
             ),

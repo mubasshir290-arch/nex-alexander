@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -32,7 +33,7 @@ class _TipCalculatorScreenState extends State<TipCalculatorScreen> {
           children: [
             Expanded(
               child: Text(label,
-                  style: GoogleFonts.inter(fontSize: 16, color: Colors.white54)),
+                  style: GoogleFonts.inter(fontSize: 16, color: AppPalette.textSecondary)),
             ),
             Text(value,
                 style: GoogleFonts.inter(
@@ -70,10 +71,10 @@ class _TipCalculatorScreenState extends State<TipCalculatorScreen> {
               controller: _bill,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               onChanged: (_) => setState(() {}),
-              style: GoogleFonts.inter(fontSize: 22, color: Colors.white),
+              style: GoogleFonts.inter(fontSize: 22, color: AppPalette.textPrimary),
               decoration: InputDecoration(
                 hintText: 'Bill amount',
-                hintStyle: GoogleFonts.inter(color: Colors.white38),
+                hintStyle: GoogleFonts.inter(color: AppPalette.textSecondary),
                 border: InputBorder.none,
               ),
             ),
@@ -91,13 +92,13 @@ class _TipCalculatorScreenState extends State<TipCalculatorScreen> {
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: _percent == p ? accent : Colors.white10,
+                          color: _percent == p ? accent : AppPalette.cardFill,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text('${p.toInt()}%',
                             style: GoogleFonts.inter(
                                 fontWeight: FontWeight.w600,
-                                color: _percent == p ? Colors.black : Colors.white)),
+                                color: _percent == p ? AppPalette.backgroundStart : AppPalette.textPrimary)),
                       ),
                     ),
                   ),
@@ -109,7 +110,7 @@ class _TipCalculatorScreenState extends State<TipCalculatorScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6),
               child: Text(error,
-                  style: GoogleFonts.inter(fontSize: 14, color: Colors.white54)),
+                  style: GoogleFonts.inter(fontSize: 14, color: AppPalette.textSecondary)),
             )
           else
             GlassCard(

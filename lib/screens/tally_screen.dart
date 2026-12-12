@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -44,13 +45,13 @@ class _TallyScreenState extends State<TallyScreen> {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: primary ? accent : Colors.white10,
+            color: primary ? accent : AppPalette.cardFill,
           ),
           child: Text(label,
               style: GoogleFonts.inter(
                   fontSize: 32,
                   fontWeight: FontWeight.w600,
-                  color: primary ? Colors.black : Colors.white)),
+                  color: primary ? AppPalette.backgroundStart : AppPalette.textPrimary)),
         ),
       );
 
@@ -82,7 +83,7 @@ class _TallyScreenState extends State<TallyScreen> {
             child: GestureDetector(
               onTap: () => _change(0),
               child: Text('Reset',
-                  style: GoogleFonts.inter(fontSize: 16, color: Colors.white54)),
+                  style: GoogleFonts.inter(fontSize: 16, color: AppPalette.textSecondary)),
             ),
           ),
         ],

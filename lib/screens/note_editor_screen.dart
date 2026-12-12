@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -85,7 +86,7 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
       canPop: true,
       onPopInvokedWithResult: (didPop, result) => _save(),
       child: Scaffold(
-        backgroundColor: Colors.black,
+        backgroundColor: AppPalette.transparent,
         body: SafeArea(
           child: Column(
             children: [
@@ -107,7 +108,7 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                       child: Padding(
                         padding: const EdgeInsets.all(10),
                         child: NexIcon('pin',
-                            color: _pinned ? accent : Colors.white54,
+                            color: _pinned ? accent : AppPalette.textSecondary,
                             size: 24),
                       ),
                     ),
@@ -116,7 +117,7 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                       child: const Padding(
                         padding: EdgeInsets.fromLTRB(10, 10, 18, 10),
                         child: NexIcon('trash',
-                            color: Color(0xFFFF453A), size: 24),
+                            color: AppPalette.silver, size: 24),
                       ),
                     ),
                   ],
@@ -136,11 +137,11 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                     cursorColor: accent,
                     onChanged: _onChanged,
                     style: GoogleFonts.inter(
-                        color: Colors.white, fontSize: 17, height: 1.45),
+                        color: AppPalette.textPrimary, fontSize: 17, height: 1.45),
                     decoration: const InputDecoration(
                       border: InputBorder.none,
                       hintText: 'Start typing...',
-                      hintStyle: TextStyle(color: Colors.white30),
+                      hintStyle: TextStyle(color: AppPalette.textSecondary),
                     ),
                   ),
                 ),

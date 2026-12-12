@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../services/text_stats.dart';
@@ -25,11 +26,11 @@ class _TextStatsScreenState extends State<TextStatsScreen> {
           children: [
             Expanded(
               child: Text(label,
-                  style: GoogleFonts.inter(fontSize: 16, color: Colors.white54)),
+                  style: GoogleFonts.inter(fontSize: 16, color: AppPalette.textSecondary)),
             ),
             Text(value,
                 style: GoogleFonts.inter(
-                    fontSize: 16, fontWeight: FontWeight.w600, color: Colors.white)),
+                    fontSize: 16, fontWeight: FontWeight.w600, color: AppPalette.textPrimary)),
           ],
         ),
       );
@@ -49,10 +50,10 @@ class _TextStatsScreenState extends State<TextStatsScreen> {
               minLines: 6,
               maxLines: null,
               onChanged: (_) => setState(() {}),
-              style: GoogleFonts.inter(fontSize: 16, color: Colors.white),
+              style: GoogleFonts.inter(fontSize: 16, color: AppPalette.textPrimary),
               decoration: InputDecoration(
                 hintText: 'Paste or type your text',
-                hintStyle: GoogleFonts.inter(color: Colors.white38),
+                hintStyle: GoogleFonts.inter(color: AppPalette.textSecondary),
                 border: InputBorder.none,
               ),
             ),

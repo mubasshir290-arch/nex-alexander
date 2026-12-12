@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/cupertino.dart'
     show CupertinoAlertDialog, CupertinoDialogAction, showCupertinoDialog;
 import 'package:flutter/material.dart';
@@ -80,16 +81,16 @@ class _NotepadScreenState extends State<NotepadScreen> {
             child: TextField(
               onChanged: (v) => setState(() => _query = v),
               cursorColor: accent,
-              style: GoogleFonts.inter(color: Colors.white, fontSize: 16),
+              style: GoogleFonts.inter(color: AppPalette.textPrimary, fontSize: 16),
               decoration: InputDecoration(
                 hintText: 'Search',
-                hintStyle: const TextStyle(color: Colors.white38),
+                hintStyle: const TextStyle(color: AppPalette.textSecondary),
                 prefixIcon: const Padding(
                   padding: EdgeInsets.all(12),
-                  child: NexIcon('search', color: Colors.white38, size: 20),
+                  child: NexIcon('search', color: AppPalette.textSecondary, size: 20),
                 ),
                 filled: true,
-                fillColor: Colors.white10,
+                fillColor: AppPalette.cardFill,
                 isDense: true,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -105,20 +106,20 @@ class _NotepadScreenState extends State<NotepadScreen> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        NexIcon('note', color: Colors.white24, size: 56),
+                        NexIcon('note', color: AppPalette.textSecondary, size: 56),
                         const SizedBox(height: 14),
                         Text(
                           all.isEmpty ? 'No notes yet' : 'No matches',
                           style: GoogleFonts.inter(
                               fontSize: 17,
                               fontWeight: FontWeight.w600,
-                              color: Colors.white70),
+                              color: AppPalette.textSecondary),
                         ),
                         if (all.isEmpty) ...[
                           const SizedBox(height: 4),
                           Text('Tap + to write one',
                               style: GoogleFonts.inter(
-                                  fontSize: 14, color: Colors.white38)),
+                                  fontSize: 14, color: AppPalette.textSecondary)),
                         ],
                       ],
                     ),
@@ -141,11 +142,11 @@ class _NotepadScreenState extends State<NotepadScreen> {
                             padding: const EdgeInsets.only(right: 22),
                             decoration: BoxDecoration(
                               color:
-                                  const Color(0xFFFF453A).withOpacity(0.2),
+                                  AppPalette.silver.withOpacity(0.2),
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: const NexIcon('trash',
-                                color: Color(0xFFFF453A), size: 26),
+                                color: AppPalette.silver, size: 26),
                           ),
                           child: PressScale(
                             scale: 0.98,
@@ -171,7 +172,7 @@ class _NotepadScreenState extends State<NotepadScreen> {
                                             style: GoogleFonts.inter(
                                                 fontSize: 17,
                                                 fontWeight: FontWeight.w600,
-                                                color: Colors.white),
+                                                color: AppPalette.textPrimary),
                                           ),
                                         ),
                                       ],
@@ -185,7 +186,7 @@ class _NotepadScreenState extends State<NotepadScreen> {
                                       overflow: TextOverflow.ellipsis,
                                       style: GoogleFonts.inter(
                                           fontSize: 14,
-                                          color: Colors.white54),
+                                          color: AppPalette.textSecondary),
                                     ),
                                   ],
                                 ),

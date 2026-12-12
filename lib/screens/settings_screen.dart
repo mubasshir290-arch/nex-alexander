@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/cupertino.dart' show CupertinoSwitch;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -17,14 +18,7 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  static const _accents = <Color>[
-    Color(0xFF00E5FF),
-    Color(0xFF0A84FF),
-    Color(0xFF30D158),
-    Color(0xFFFF9F0A),
-    Color(0xFFFF375F),
-    Color(0xFFBF5AF2),
-  ];
+  static const _accents = AppPalette.accentOptions;
 
   bool _pinOn = false;
   bool _bioOn = false;
@@ -147,7 +141,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     accent: accent,
                     onTap: _changePin,
                     trailing: const NexIcon('chevron',
-                        color: Colors.white38, size: 18),
+                        color: AppPalette.textSecondary, size: 18),
                   ),
                   const _Divider(),
                   _SettingRow(
@@ -169,7 +163,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 6),
             child: Text(
               'Turning off or changing the PIN always asks for the current PIN.',
-              style: GoogleFonts.inter(fontSize: 12, color: Colors.white38),
+              style: GoogleFonts.inter(fontSize: 12, color: AppPalette.textSecondary),
             ),
           ),
           const SizedBox(height: 24),
@@ -184,7 +178,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     const SizedBox(width: 12),
                     Text('Accent color',
                         style: GoogleFonts.inter(
-                            fontSize: 17, color: Colors.white)),
+                            fontSize: 17, color: AppPalette.textPrimary)),
                   ],
                 ),
                 const SizedBox(height: 16),
@@ -202,8 +196,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             shape: BoxShape.circle,
                             border: Border.all(
                               color: c.value == accent.value
-                                  ? Colors.white
-                                  : Colors.transparent,
+                                  ? AppPalette.textPrimary
+                                  : AppPalette.transparent,
                               width: 2,
                             ),
                           ),
@@ -228,7 +222,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               accent: accent,
               trailing: Text('1.0.0',
                   style:
-                      GoogleFonts.inter(fontSize: 15, color: Colors.white54)),
+                      GoogleFonts.inter(fontSize: 15, color: AppPalette.textSecondary)),
             ),
           ),
         ],
@@ -251,7 +245,7 @@ class _SectionTitle extends StatelessWidget {
           fontSize: 12,
           fontWeight: FontWeight.w600,
           letterSpacing: 0.6,
-          color: Colors.white38,
+          color: AppPalette.textSecondary,
         ),
       ),
     );
@@ -266,7 +260,7 @@ class _Divider extends StatelessWidget {
     return Container(
       height: 1,
       margin: const EdgeInsets.only(left: 54),
-      color: Colors.white.withOpacity(0.07),
+      color: AppPalette.textPrimary.withOpacity(0.07),
     );
   }
 }
@@ -296,7 +290,7 @@ class _SettingRow extends StatelessWidget {
           const SizedBox(width: 14),
           Expanded(
             child: Text(label,
-                style: GoogleFonts.inter(fontSize: 17, color: Colors.white)),
+                style: GoogleFonts.inter(fontSize: 17, color: AppPalette.textPrimary)),
           ),
           if (trailing != null) trailing!,
         ],

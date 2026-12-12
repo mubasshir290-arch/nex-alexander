@@ -1,3 +1,4 @@
+import '../theme/app_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -47,7 +48,7 @@ class _MemoryScreenState extends State<MemoryScreen> {
                 child: Text(
                   'Memory storage is not available on this device right now.',
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.inter(fontSize: 15, color: Colors.white54),
+                  style: GoogleFonts.inter(fontSize: 15, color: AppPalette.textSecondary),
                 ),
               ),
             )
@@ -58,17 +59,17 @@ class _MemoryScreenState extends State<MemoryScreen> {
                   child: TextField(
                     onChanged: (v) => setState(() => _query = v),
                     cursorColor: accent,
-                    style: GoogleFonts.inter(color: Colors.white, fontSize: 16),
+                    style: GoogleFonts.inter(color: AppPalette.textPrimary, fontSize: 16),
                     decoration: InputDecoration(
                       hintText: 'Search ${mem.count} memories',
-                      hintStyle: const TextStyle(color: Colors.white38),
+                      hintStyle: const TextStyle(color: AppPalette.textSecondary),
                       prefixIcon: const Padding(
                         padding: EdgeInsets.all(12),
                         child:
-                            NexIcon('search', color: Colors.white38, size: 20),
+                            NexIcon('search', color: AppPalette.textSecondary, size: 20),
                       ),
                       filled: true,
-                      fillColor: Colors.white10,
+                      fillColor: AppPalette.cardFill,
                       isDense: true,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -117,7 +118,7 @@ class _Tabs extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.08),
+        color: AppPalette.textPrimary.withOpacity(0.08),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
@@ -133,8 +134,8 @@ class _Tabs extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: i == index
-                        ? Colors.white.withOpacity(0.16)
-                        : Colors.transparent,
+                        ? AppPalette.textPrimary.withOpacity(0.16)
+                        : AppPalette.transparent,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
@@ -142,7 +143,7 @@ class _Tabs extends StatelessWidget {
                     style: GoogleFonts.inter(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
-                      color: i == index ? accent : Colors.white54,
+                      color: i == index ? accent : AppPalette.textSecondary,
                     ),
                   ),
                 ),
@@ -168,18 +169,18 @@ class _Facts extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              NexIcon('memory', color: Colors.white24, size: 56),
+              NexIcon('memory', color: AppPalette.textSecondary, size: 56),
               const SizedBox(height: 14),
               Text('Nothing learned yet',
                   style: GoogleFonts.inter(
                       fontSize: 17,
                       fontWeight: FontWeight.w600,
-                      color: Colors.white70)),
+                      color: AppPalette.textSecondary)),
               const SizedBox(height: 4),
               Text(
                 'Tell Nex things like "my name is ..." or "I like ..." and he will remember.',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.inter(fontSize: 14, color: Colors.white38),
+                style: GoogleFonts.inter(fontSize: 14, color: AppPalette.textSecondary),
               ),
             ],
           ),
@@ -211,12 +212,12 @@ class _Facts extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(f.text,
                       style: GoogleFonts.inter(
-                          fontSize: 17, color: Colors.white)),
+                          fontSize: 17, color: AppPalette.textPrimary)),
                   const SizedBox(height: 4),
                   Text(
                     DateFormat('MMM d, y  h:mm a').format(f.time),
                     style:
-                        GoogleFonts.inter(fontSize: 12, color: Colors.white38),
+                        GoogleFonts.inter(fontSize: 12, color: AppPalette.textSecondary),
                   ),
                 ],
               ),
@@ -243,7 +244,7 @@ class _EntryList extends StatelessWidget {
     if (entries.isEmpty) {
       return Center(
         child: Text('Nothing here yet',
-            style: GoogleFonts.inter(fontSize: 15, color: Colors.white38)),
+            style: GoogleFonts.inter(fontSize: 15, color: AppPalette.textSecondary)),
       );
     }
 
@@ -275,7 +276,7 @@ class _EntryList extends StatelessWidget {
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
                 letterSpacing: 0.6,
-                color: Colors.white38,
+                color: AppPalette.textSecondary,
               ),
             ),
           );
@@ -288,7 +289,7 @@ class _EntryList extends StatelessWidget {
           MemoryKind.fact => 'Learned',
         };
         final whoColor = e.kind == MemoryKind.userMessage
-            ? Colors.white54
+            ? AppPalette.textSecondary
             : accent;
         return Padding(
           padding: const EdgeInsets.only(bottom: 8),
@@ -313,7 +314,7 @@ class _EntryList extends StatelessWidget {
                       Text(
                         DateFormat('h:mm a').format(e.time),
                         style: GoogleFonts.inter(
-                            fontSize: 12, color: Colors.white38),
+                            fontSize: 12, color: AppPalette.textSecondary),
                       ),
                     ],
                   ),
@@ -325,7 +326,7 @@ class _EntryList extends StatelessWidget {
                     maxLines: 4,
                     overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.inter(
-                        fontSize: 15, color: Colors.white, height: 1.35),
+                        fontSize: 15, color: AppPalette.textPrimary, height: 1.35),
                   ),
                 ],
               ),
